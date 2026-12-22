@@ -1,143 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Night Treasure | Luxury Perfumes</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #100b0c;
+  --surface: #1b1113;
+  --red: #a51f2b;
+  --text: #f7eeee;
+  --muted: #c4abad;
+  --font: Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 7%;
+  border-bottom: 1px solid #382326;
+  position: sticky;
+  top: 0;
+  background: #100b0cf2;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 22px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+nav { display: flex; gap: 24px; }
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 580px;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 80% 45%, #70202b55, transparent 35%),
+    linear-gradient(120deg, #100b0c, #211013);
+}
+
+.hero-content { max-width: 570px; }
+
+.eyebrow {
+  color: #d66b75;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+p { color: var(--muted); line-height: 1.8; }
+
+.primary-btn {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 15px 27px;
+  border: 0;
+  text-decoration: none;
+  margin-top: 18px;
+}
+
+.hero-image {
+  width: min(360px, 40%);
+  max-height: 440px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 35px #000);
+}
+
+section { padding: 75px 8%; }
+
+.section-heading {
+  text-align: center;
+  font-size: 38px;
+  margin: 0 0 12px;
+}
+
+.section-sub {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: var(--surface);
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #382326;
+}
+
+.product img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+}
+
+.product h3 { margin-bottom: 5px; }
+
+.product-price {
+  color: #e77b83;
+  font-size: 20px;
+}
+
+.product-size {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.story {
+  background: #1a1012;
+  text-align: center;
+}
+
+.story-content {
+  max-width: 760px;
+  margin: auto;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: center;
+}
+
+.benefit {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid #382326;
+}
+
+.contact {
+  text-align: center;
+  background: #211013;
+}
+
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  border-top: 1px solid #382326;
+  color: var(--muted);
+}
+
+@media(max-width: 800px) {
+  header { flex-wrap: wrap; gap: 15px; }
+  nav { gap: 12px; flex-wrap: wrap; }
+  .hero { flex-direction: column; text-align: center; }
+  .hero-image { width: 75%; }
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .benefits { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 450px) {
+  .products { grid-template-columns: 1fr; }
+}
+
+/* ADMIN PANEL */
+
+#adminApp {
+  display: none;
+  min-height: 100vh;
+  background: #101114;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+.admin-wrap {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.admin-card {
+  background: #1b1d23;
+  border: 1px solid #30333c;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.admin-card h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-field label {
+  font-size: 13px;
+  color: #c2c5ce;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 7px;
+  border: 1px solid #414550;
+  background: #101217;
+  color: white;
+}
+
+.admin-field textarea { min-height: 85px; }
+
+.admin-button {
+  background: #a51f2b;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 18px;
+  margin: 5px 5px 5px 0;
+}
+
+.admin-button.secondary { background: #353944; }
+
+.admin-button:disabled { opacity: .5; cursor: not-allowed; }
+
+.admin-note {
+  color: #aeb4c0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#loginBox {
+  max-width: 420px;
+  margin: 70px auto;
+}
+
+#adminDashboard { display: none; }
+
+.admin-status {
+  color: #a9d8a9;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.product-admin {
+  border: 1px solid #414550;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+@media(max-width: 650px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  #adminApp { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PUBLIC WEBSITE -->
+
+<div id="publicSite">
+
+<header>
+  <div class="logo" id="brandName">THE NIGHT TREASURE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Collection</a>
+    <a href="#about">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow" id="heroTag">A fragrance to remember</div>
+    <h1 id="heroTitle">The Night Treasure</h1>
+    <p id="heroDescription">
+      Discover fragrances that express your personality.
+      Make every moment unforgettable.
+    </p>
+    <a href="#products" class="primary-btn" id="heroButton">Explore Collection</a>
+  </div>
+  <img id="heroImage" class="hero-image" src="daisy.png" alt="Featured perfume">
+</section>
+
+<section id="products">
+  <h2 class="section-heading" id="productsHeading">Our Collection</h2>
+  <p class="section-sub" id="productsSubtitle">Find your signature fragrance.</p>
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="story" id="about">
+  <div class="story-content">
+    <div class="eyebrow" id="aboutTag">Our Story</div>
+    <h2 class="section-heading" id="aboutHeading">More Than Just A Fragrance</h2>
+    <p id="aboutDescription">
+      A fragrance is more than a scent. It is a memory,
+      a feeling and a part of your identity.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-heading" id="benefitsHeading">Why Choose Us?</h2>
+  <p class="section-sub" id="benefitsSubtitle">The details make the difference.</p>
+  <div class="benefits" id="benefitsList"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow" id="contactTag">Stay Connected</div>
+  <h2 class="section-heading" id="contactHeading">Find Your Signature Scent</h2>
+  <p id="contactDescription">Discover the fragrance that speaks for you.</p>
+  <a href="#" class="primary-btn" id="contactButton">Contact Us</a>
+</section>
+</main>
+
+<footer>
+  <div id="footerBrand">THE NIGHT TREASURE</div>
+  <p id="footerText">A fragrance that stays with you.</p>
+  <small id="footerCopyright">© 2026 The Night Treasure. All rights reserved.</small>
+</footer>
+
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div id="adminApp">
+<div class="admin-wrap">
+
+  <div class="admin-top">
+    <div>
+      <h1 style="font-size:28px;margin:0">Website Admin</h1>
+      <p class="admin-note">Manage your perfume website from one place.</p>
+    </div>
+    <button class="admin-button secondary" id="logoutBtn" style="display:none">
+      Logout
+    </button>
+  </div>
+
+  <div id="loginBox" class="admin-card">
+    <h2>Admin Login</h2>
+    <p class="admin-note">Login with your authorised Supabase account.</p>
+
+    <div class="admin-field">
+      <label>Email</label>
+      <input id="adminEmail" type="email" placeholder="Admin email">
+    </div>
+
+    <br>
+
+    <div class="admin-field">
+      <label>Password</label>
+      <input id="adminPassword" type="password" placeholder="Password">
+    </div>
+
+    <br>
+    <button class="admin-button" id="loginBtn">Login</button>
+    <div id="loginStatus" class="admin-status"></div>
+  </div>
+
+  <div id="adminDashboard">
+
+    <div class="admin-card">
+      <h2>Website Settings</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Brand Name</label>
+          <input data-field="brand">
+        </div>
+        <div class="admin-field">
+          <label>Website Font</label>
+          <select data-field="font">
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="'Courier New', monospace">Courier New</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label>Background Color</label>
+          <input type="color" data-field="bg">
+        </div>
+        <div class="admin-field">
+          <label>Card Background</label>
+          <input type="color" data-field="surface">
+        </div>
+        <div class="admin-field">
+          <label>Primary/Button Color</label>
+          <input type="color" data-field="red">
+        </div>
+        <div class="admin-field">
+          <label>Text Color</label>
+          <input type="color" data-field="text">
+        </div>
+        <div class="admin-field">
+          <label>Muted Text Color</label>
+          <input type="color" data-field="muted">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Header & Hero Editor</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Hero Small Heading</label>
+          <input data-field="heroTag">
+        </div>
+        <div class="admin-field">
+          <label>Hero Main Heading</label>
+          <input data-field="heroTitle">
+        </div>
+        <div class="admin-field">
+          <label>Hero Description</label>
+          <textarea data-field="heroDescription"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Hero Button Text</label>
+          <input data-field="heroButton">
+        </div>
+        <div class="admin-field">
+          <label>Hero Font Size (px)</label>
+          <input type="number" min="20" max="110" data-field="heroSize">
+        </div>
+        <div class="admin-field">
+          <label>Hero Image URL</label>
+          <input data-field="heroImage" placeholder="Image URL">
+        </div>
+      </div>
+      <br>
+      <label class="admin-note">Or upload a new hero image:</label>
+      <input type="file" id="heroUpload" accept="image/*">
+      <button class="admin-button secondary" id="uploadHeroBtn">Upload Hero Image</button>
+    </div>
+
+    <div class="admin-card">
+      <h2>Collection Section</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Section Heading</label>
+          <input data-field="productsHeading">
+        </div>
+        <div class="admin-field">
+          <label>Section Subtitle</label>
+          <input data-field="productsSubtitle">
+        </div>
+        <div class="admin-field">
+          <label>Heading Font Size (px)</label>
+          <input type="number" min="18" max="70" data-field="productsSize">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Product Manager</h2>
+      <p class="admin-note">Edit product details, prices, sizes and images.</p>
+      <div id="productEditor"></div>
+      <button class="admin-button secondary" id="addProductBtn">+ Add Product</button>
+    </div>
+
+    <div class="admin-card">
+      <h2>About Section</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Small Heading</label>
+          <input data-field="aboutTag">
+        </div>
+        <div class="admin-field">
+          <label>Main Heading</label>
+          <input data-field="aboutHeading">
+        </div>
+        <div class="admin-field">
+          <label>Description</label>
+          <textarea data-field="aboutDescription"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Heading Font Size (px)</label>
+          <input type="number" min="18" max="70" data-field="aboutSize">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Benefits Section</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Section Heading</label>
+          <input data-field="benefitsHeading">
+        </div>
+        <div class="admin-field">
+          <label>Subtitle</label>
+          <input data-field="benefitsSubtitle">
+        </div>
+      </div>
+      <div id="benefitEditor"></div>
+      <button class="admin-button secondary" id="addBenefitBtn">+ Add Benefit</button>
+    </div>
+
+    <div class="admin-card">
+      <h2>Contact Section</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Small Heading</label>
+          <input data-field="contactTag">
+        </div>
+        <div class="admin-field">
+          <label>Main Heading</label>
+          <input data-field="contactHeading">
+        </div>
+        <div class="admin-field">
+          <label>Description</label>
+          <textarea data-field="contactDescription"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Button Text</label>
+          <input data-field="contactButton">
+        </div>
+        <div class="admin-field">
+          <label>Contact Link (WhatsApp or website URL)</label>
+          <input data-field="contactLink">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Footer Editor</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Footer Brand</label>
+          <input data-field="footerBrand">
+        </div>
+        <div class="admin-field">
+          <label>Footer Text</label>
+          <input data-field="footerText">
+        </div>
+        <div class="admin-field">
+          <label>Copyright Text</label>
+          <input data-field="footerCopyright">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Typography Controls</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Body Font Size (px)</label>
+          <input type="number" min="12" max="24" data-field="bodySize">
+        </div>
+        <div class="admin-field">
+          <label>Product Heading Size (px)</label>
+          <input type="number" min="14" max="40" data-field="productSize">
+        </div>
+        <div class="admin-field">
+          <label>Product Description Size (px)</label>
+          <input type="number" min="10" max="24" data-field="descriptionSize">
+        </div>
+        <div class="admin-field">
+          <label>Button Font Size (px)</label>
+          <input type="number" min="10" max="24" data-field="buttonSize">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Publish Changes</h2>
+      <p class="admin-note">
+        Save your edits to Supabase. Your public website will load the saved content.
+      </p>
+      <button class="admin-button" id="saveBtn">Save & Publish Website</button>
+      <button class="admin-button secondary" id="previewBtn">Preview Website</button>
+      <div id="saveStatus" class="admin-status"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
 <script>
-const GENZ_SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
-const GENZ_SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+/* =========================================
+   1. SUPABASE CONFIGURATION
+   ========================================= */
 
-const genzDB = window.supabase.createClient(
-  GENZ_SUPABASE_URL,
-  GENZ_SUPABASE_KEY
-);
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY";
 
-async function loadGenZSettings(){
+const CONFIG_READY =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+  !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 
-  const {data,error} = await genzDB
-    .from("site_content")
-    .select("content")
-    .eq("id","main")
-    .single();
+let db = null;
 
-  if(error){
-    console.error("Gen-Z settings error:",error.message);
+if (CONFIG_READY) {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+}
+
+/* =========================================
+   2. DEFAULT WEBSITE CONTENT
+   ========================================= */
+
+const defaultContent = {
+  brand: "THE NIGHT TREASURE",
+  font: "Georgia, serif",
+
+  bg: "#100b0c",
+  surface: "#1b1113",
+  red: "#a51f2b",
+  text: "#f7eeee",
+  muted: "#c4abad",
+
+  heroTag: "A fragrance to remember",
+  heroTitle: "The Night Treasure",
+  heroDescription: "Discover fragrances that express your personality. Make every moment unforgettable.",
+  heroButton: "Explore Collection",
+  heroImage: "daisy.png",
+  heroSize: 76,
+
+  productsHeading: "Our Collection",
+  productsSubtitle: "Find your signature fragrance.",
+  productsSize: 38,
+
+  products: [
+    {
+      name: "Daisy",
+      price: "₹999",
+      size: "50 ML",
+      description: "A beautiful everyday fragrance.",
+      image: "daisy.png"
+    },
+    {
+      name: "Guerlain",
+      price: "₹1,299",
+      size: "50 ML",
+      description: "A bold and elegant fragrance.",
+      image: "guerlain.png"
+    },
+    {
+      name: "Shalimar",
+      price: "₹1,499",
+      size: "50 ML",
+      description: "A timeless fragrance experience.",
+      image: "shalimar.png"
+    },
+    {
+      name: "Noir",
+      price: "₹1,199",
+      size: "50 ML",
+      description: "A deep and mysterious fragrance.",
+      image: "noir.png"
+    }
+  ],
+
+  aboutTag: "Our Story",
+  aboutHeading: "More Than Just A Fragrance",
+  aboutDescription: "A fragrance is more than a scent. It is a memory, a feeling and a part of your identity.",
+  aboutSize: 38,
+
+  benefitsHeading: "Why Choose Us?",
+  benefitsSubtitle: "The details make the difference.",
+  benefits: [
+    { title: "Unique Fragrances", description: "Scents that express your personality." },
+    { title: "Elegant Experience", description: "A premium fragrance experience." },
+    { title: "Made To Remember", description: "Create unforgettable memories." }
+  ],
+
+  contactTag: "Stay Connected",
+  contactHeading: "Find Your Signature Scent",
+  contactDescription: "Discover the fragrance that speaks for you.",
+  contactButton: "Contact Us",
+  contactLink: "#",
+
+  footerBrand: "THE NIGHT TREASURE",
+  footerText: "A fragrance that stays with you.",
+  footerCopyright: "© 2026 The Night Treasure. All rights reserved.",
+
+  bodySize: 16,
+  productSize: 23,
+  descriptionSize: 14,
+  buttonSize: 14
+};
+
+let content = structuredClone(defaultContent);
+
+/* =========================================
+   3. PUBLIC WEBSITE RENDERING
+   ========================================= */
+
+function setText(id, value) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value ?? "";
+}
+
+function renderWebsite() {
+  document.documentElement.style.setProperty("--bg", content.bg);
+  document.documentElement.style.setProperty("--surface", content.surface);
+  document.documentElement.style.setProperty("--red", content.red);
+  document.documentElement.style.setProperty("--text", content.text);
+  document.documentElement.style.setProperty("--muted", content.muted);
+  document.documentElement.style.setProperty("--font", content.font);
+
+  document.body.style.fontSize = Number(content.bodySize || 16) + "px";
+
+  setText("brandName", content.brand);
+  setText("heroTag", content.heroTag);
+  setText("heroTitle", content.heroTitle);
+  setText("heroDescription", content.heroDescription);
+  setText("heroButton", content.heroButton);
+
+  const heroImage = document.getElementById("heroImage");
+  heroImage.src = content.heroImage || "daisy.png";
+
+  document.getElementById("heroTitle").style.fontSize =
+    `clamp(42px, 6vw, ${Number(content.heroSize || 76)}px)`;
+
+  setText("productsHeading", content.productsHeading);
+  setText("productsSubtitle", content.productsSubtitle);
+  document.getElementById("productsHeading").style.fontSize =
+    Number(content.productsSize || 38) + "px";
+
+  const productList = document.getElementById("productList");
+  productList.replaceChildren();
+
+  (content.products || []).forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image || "";
+    img.alt = product.name || "Perfume";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name || "";
+    name.style.fontSize = Number(content.productSize || 23) + "px";
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+    description.style.fontSize = Number(content.descriptionSize || 14) + "px";
+
+    const price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = product.price || "";
+
+    const size = document.createElement("div");
+    size.className = "product-size";
+    size.textContent = product.size || "";
+
+    card.append(img, name, description, price, size);
+    productList.appendChild(card);
+  });
+
+  setText("aboutTag", content.aboutTag);
+  setText("aboutHeading", content.aboutHeading);
+  setText("aboutDescription", content.aboutDescription);
+  document.getElementById("aboutHeading").style.fontSize =
+    Number(content.aboutSize || 38) + "px";
+
+  setText("benefitsHeading", content.benefitsHeading);
+  setText("benefitsSubtitle", content.benefitsSubtitle);
+
+  const benefitsList = document.getElementById("benefitsList");
+  benefitsList.replaceChildren();
+
+  (content.benefits || []).forEach(benefit => {
+    const card = document.createElement("article");
+    card.className = "benefit";
+
+    const heading = document.createElement("h3");
+    heading.textContent = benefit.title || "";
+
+    const description = document.createElement("p");
+    description.textContent = benefit.description || "";
+
+    card.append(heading, description);
+    benefitsList.appendChild(card);
+  });
+
+  setText("contactTag", content.contactTag);
+  setText("contactHeading", content.contactHeading);
+  setText("contactDescription", content.contactDescription);
+  setText("contactButton", content.contactButton);
+
+  document.getElementById("contactButton").href =
+    safeLink(content.contactLink);
+
+  setText("footerBrand", content.footerBrand);
+  setText("footerText", content.footerText);
+  setText("footerCopyright", content.footerCopyright);
+
+  document.querySelectorAll(".primary-btn").forEach(button => {
+    button.style.fontSize = Number(content.buttonSize || 14) + "px";
+  });
+}
+
+function safeLink(value) {
+  const link = String(value || "#").trim();
+
+  if (
+    link.startsWith("https://") ||
+    link.startsWith("http://") ||
+    link.startsWith("mailto:") ||
+    link.startsWith("tel:") ||
+    link.startsWith("#")
+  ) return link;
+
+  return "#";
+}
+
+/* =========================================
+   4. SUPABASE CONTENT LOAD/SAVE
+   ========================================= */
+
+async function loadContent() {
+  if (!CONFIG_READY) {
+    renderWebsite();
     return;
   }
 
-  const config = data.content;
-  if(!config) return;
+  try {
+    const { data, error } = await db
+      .from("site_content")
+      .select("content")
+      .eq("id", "main")
+      .single();
 
-  const theme = config.theme || {};
-  const hero = config.hero || {};
-  const productsData = config.products || {};
+    if (error) throw error;
 
-  // THEME COLORS
-  document.documentElement.style.setProperty(
-    "--red",theme.primary || "#f21c32"
-  );
-
-  document.documentElement.style.setProperty(
-    "--red2",theme.secondary || "#a90820"
-  );
-
-  document.documentElement.style.setProperty(
-    "--cream",theme.text || "#fff5f3"
-  );
-
-  document.body.style.background =
-    theme.background || "#1b0509";
-
-  // FONTS
-  document.body.style.fontFamily =
-    `"${theme.font || "Arial"}", sans-serif`;
-
-  document.querySelectorAll("h1,h2,h3,.logo").forEach(el=>{
-    el.style.fontFamily =
-      `"${theme.headingFont || "Georgia"}", serif`;
-  });
-
-  document.querySelectorAll("p").forEach(el=>{
-    el.style.fontSize =
-      (Number(theme.bodySize) || 14) + "px";
-  });
-
-  // BRAND
-  if(config.brand?.name){
-    document.querySelectorAll(".logo").forEach(el=>{
-      el.textContent = config.brand.name + ".";
-    });
-  }
-
-  // HERO
-  const eyebrow = document.querySelector(".hero-copy .eyebrow");
-  if(eyebrow && hero.eyebrow){
-    eyebrow.textContent = hero.eyebrow;
-  }
-
-  const heroTitle = document.getElementById("heroTitle");
-  if(heroTitle && hero.title){
-    heroTitle.textContent = hero.title;
-  }
-
-  const heroDesc = document.getElementById("heroDesc");
-  if(heroDesc && hero.description){
-    heroDesc.textContent = hero.description;
-  }
-
-  const heroBottle = document.getElementById("heroBottle");
-  if(heroBottle && hero.image){
-    heroBottle.src = hero.image;
-  }
-
-  // PRODUCTS
-  const keys = ["daisy","guerlain","shalimar","noir"];
-
-  keys.forEach(key=>{
-    const p = productsData[key];
-    if(!p) return;
-
-    // Update existing product JavaScript object
-    if(typeof products !== "undefined" && products[key]){
-      products[key].name = p.name || products[key].name;
-      products[key].price = p.price || products[key].price;
-      products[key].size = p.size || products[key].size;
-      products[key].mood = p.mood || products[key].mood;
-      products[key].desc = p.description || products[key].desc;
-      products[key].image = p.image || products[key].image;
+    if (data && data.content) {
+      content = {
+        ...structuredClone(defaultContent),
+        ...data.content
+      };
     }
-
-    // Update product cards
-    const cards = document.querySelectorAll(".product-card");
-    const cardIndex = keys.indexOf(key);
-    const card = cards[cardIndex];
-
-    if(card){
-      const image = card.querySelector("img");
-      const name = card.querySelector("h3");
-      const price = card.querySelector("strong");
-      const description = card.querySelector("p");
-
-      if(image && p.image) image.src = p.image;
-      if(name && p.name) name.textContent = p.name;
-      if(price && p.price) price.textContent = p.price;
-
-      if(description){
-        description.textContent =
-          "Eau de Parfum · " + (p.size || "30 ml");
-      }
-    }
-
-    // Noir image in About section
-    if(key === "noir" && p.image){
-      const storyImage = document.querySelector(".story-art img");
-      if(storyImage) storyImage.src = p.image;
-    }
-  });
-
-  // Refresh selected product information
-  if(typeof selectProduct === "function"){
-    selectProduct(
-      typeof current !== "undefined" ? current : "daisy"
-    );
+  } catch (error) {
+    console.error("Content loading error:", error);
   }
 
+  renderWebsite();
 }
 
-loadGenZSettings();
+async function saveContent() {
+  if (!CONFIG_READY) {
+    throw new Error("Please add your Supabase Project URL and Publishable Key.");
+  }
+
+  const { error } = await db
+    .from("site_content")
+    .update({
+      content,
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", "main");
+
+  if (error) throw error;
+}
+
+/* =========================================
+   5. ADMIN ACCESS
+   ========================================= */
+
+const isAdminPage = new URLSearchParams(location.search).has("admin");
+
+if (isAdminPage) {
+  document.getElementById("publicSite").style.display = "none";
+  document.getElementById("adminApp").style.display = "block";
+}
+
+async function checkAdmin() {
+  const { data: userResult, error: userError } =
+    await db.auth.getUser();
+
+  if (userError || !userResult.user) return false;
+
+  const { data, error } = await db
+    .from("site_admins")
+    .select("user_id")
+    .eq("user_id", userResult.user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return !!data;
+}
+
+async function showDashboard() {
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "block";
+  document.getElementById("logoutBtn").style.display = "inline-block";
+
+  fillAdminFields();
+  renderProductEditor();
+  renderBenefitEditor();
+}
+
+/* =========================================
+   6. ADMIN LOGIN
+   ========================================= */
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const status = document.getElementById("loginStatus");
+
+  if (!CONFIG_READY) {
+    status.textContent = "Please configure Supabase first.";
+    return;
+  }
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  if (!email || !password) {
+    status.textContent = "Enter your email and password.";
+    return;
+  }
+
+  status.textContent = "Logging in...";
+
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    const authorised = await checkAdmin();
+
+    if (!authorised) {
+      await db.auth.signOut();
+      throw new Error("This account is not authorised as a website admin.");
+    }
+
+    await showDashboard();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+
+/* =========================================
+   7. ADMIN FORM FIELDS
+   ========================================= */
+
+function fillAdminFields() {
+  document.querySelectorAll("[data-field]").forEach(input => {
+    const key = input.dataset.field;
+    if (content[key] !== undefined) {
+      input.value = content[key];
+    }
+  });
+}
+
+function readAdminFields() {
+  document.querySelectorAll("[data-field]").forEach(input => {
+    const key = input.dataset.field;
+
+    if (input.type === "number") {
+      content[key] = Number(input.value);
+    } else {
+      content[key] = input.value;
+    }
+  });
+}
+
+document.querySelectorAll("[data-field]").forEach(input => {
+  input.addEventListener("input", () => {
+    const key = input.dataset.field;
+    content[key] = input.type === "number"
+      ? Number(input.value)
+      : input.value;
+
+    renderWebsite();
+  });
+});
+
+/* =========================================
+   8. PRODUCT EDITOR
+   ========================================= */
+
+function renderProductEditor() {
+  const container = document.getElementById("productEditor");
+  container.replaceChildren();
+
+  content.products.forEach((product, index) => {
+    const box = document.createElement("div");
+    box.className = "product-admin";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Product " + (index + 1);
+    box.appendChild(heading);
+
+    const fields = [
+      ["Product Name", "name", "text"],
+      ["Price", "price", "text"],
+      ["Size", "size", "text"],
+      ["Description", "description", "textarea"],
+      ["Image URL", "image", "text"]
+    ];
+
+    fields.forEach(([label, key, type]) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "admin-field";
+
+      const lab = document.createElement("label");
+      lab.textContent = label;
+
+      const input = type === "textarea"
+        ? document.createElement("textarea")
+        : document.createElement("input");
+
+      if (type !== "textarea") input.type = type;
+
+      input.value = product[key] || "";
+
+      input.addEventListener("input", () => {
+        content.products[index][key] = input.value;
+        renderWebsite();
+      });
+
+      wrapper.append(lab, input);
+      box.appendChild(wrapper);
+    });
+
+    const uploadLabel = document.createElement("label");
+    uploadLabel.className = "admin-note";
+    uploadLabel.textContent = "Upload product image: ";
+
+    const upload = document.createElement("input");
+    upload.type = "file";
+    upload.accept = "image/*";
+
+    const uploadButton = document.createElement("button");
+    uploadButton.className = "admin-button secondary";
+    uploadButton.textContent = "Upload Image";
+
+    uploadButton.addEventListener("click", async () => {
+      try {
+        const file = upload.files[0];
+        if (!file) throw new Error("Choose an image first.");
+
+        const url = await uploadImage(file);
+        content.products[index].image = url;
+
+        renderProductEditor();
+        renderWebsite();
+        alert("Product image uploaded.");
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "admin-button secondary";
+    removeButton.textContent = "Remove Product";
+
+    removeButton.addEventListener("click", () => {
+      content.products.splice(index, 1);
+      renderProductEditor();
+      renderWebsite();
+    });
+
+    box.append(
+      uploadLabel,
+      upload,
+      uploadButton,
+      document.createElement("br"),
+      removeButton
+    );
+
+    container.appendChild(box);
+  });
+}
+
+document.getElementById("addProductBtn").addEventListener("click", () => {
+  content.products.push({
+    name: "New Perfume",
+    price: "₹999",
+    size: "50 ML",
+    description: "Add product description.",
+    image: ""
+  });
+
+  renderProductEditor();
+  renderWebsite();
+});
+
+/* =========================================
+   9. BENEFITS EDITOR
+   ========================================= */
+
+function renderBenefitEditor() {
+  const container = document.getElementById("benefitEditor");
+  container.replaceChildren();
+
+  content.benefits.forEach((benefit, index) => {
+    const box = document.createElement("div");
+    box.className = "product-admin";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Benefit " + (index + 1);
+
+    const title = document.createElement("input");
+    title.value = benefit.title || "";
+    title.placeholder = "Benefit title";
+
+    const description = document.createElement("textarea");
+    description.value = benefit.description || "";
+    description.placeholder = "Benefit description";
+
+    title.addEventListener("input", () => {
+      content.benefits[index].title = title.value;
+      renderWebsite();
+    });
+
+    description.addEventListener("input", () => {
+      content.benefits[index].description = description.value;
+      renderWebsite();
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "admin-button secondary";
+    remove.textContent = "Remove";
+
+    remove.addEventListener("click", () => {
+      content.benefits.splice(index, 1);
+      renderBenefitEditor();
+      renderWebsite();
+    });
+
+    box.append(heading, title, description, remove);
+    container.appendChild(box);
+  });
+}
+
+document.getElementById("addBenefitBtn").addEventListener("click", () => {
+  content.benefits.push({
+    title: "New Benefit",
+    description: "Write your benefit description."
+  });
+
+  renderBenefitEditor();
+  renderWebsite();
+});
+
+/* =========================================
+   10. IMAGE UPLOAD
+   ========================================= */
+
+async function uploadImage(file) {
+  if (!CONFIG_READY) throw new Error("Supabase is not configured.");
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Please select an image file.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Image must be smaller than 5 MB.");
+  }
+
+  const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g, "");
+  const path = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+  const { error } = await db.storage
+    .from("genz-assets")
+    .upload(path, file, {
+      cacheControl: "3600",
+      upsert: false
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from("genz-assets")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+document.getElementById("uploadHeroBtn").addEventListener("click", async () => {
+  try {
+    const file = document.getElementById("heroUpload").files[0];
+    if (!file) throw new Error("Choose a hero image first.");
+
+    const url = await uploadImage(file);
+    content.heroImage = url;
+
+    const input = document.querySelector('[data-field="heroImage"]');
+    input.value = url;
+
+    renderWebsite();
+    alert("Hero image uploaded.");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+/* =========================================
+   11. SAVE AND PREVIEW
+   ========================================= */
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const status = document.getElementById("saveStatus");
+  const button = document.getElementById("saveBtn");
+
+  try {
+    readAdminFields();
+    renderWebsite();
+
+    button.disabled = true;
+    status.textContent = "Saving changes...";
+
+    await saveContent();
+
+    status.textContent = "Changes saved successfully.";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("previewBtn").addEventListener("click", () => {
+  readAdminFields();
+  renderWebsite();
+  window.open(location.pathname, "_blank");
+});
+
+/* =========================================
+   12. LOGOUT
+   ========================================= */
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if (db) await db.auth.signOut();
+  location.href = location.pathname;
+});
+
+/* =========================================
+   13. START WEBSITE
+   ========================================= */
+
+(async function start() {
+  await loadContent();
+
+  if (!isAdminPage || !CONFIG_READY) return;
+
+  try {
+    const { data } = await db.auth.getSession();
+
+    if (data.session) {
+      const authorised = await checkAdmin();
+
+      if (authorised) {
+        await showDashboard();
+      } else {
+        await db.auth.signOut();
+      }
+    }
+  } catch (error) {
+    document.getElementById("loginStatus").textContent = error.message;
+  }
+})();
 </script>
+
+</body>
+</html>

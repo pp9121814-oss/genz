@@ -3,1319 +3,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Night Treasure | Luxury Perfumes</title>
-
+<meta name="theme-color" content="#180307">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<title>Gen-Z Perfumes | The Night Treasure</title>
 <style>
-:root {
-  --bg: #100b0c;
-  --surface: #1b1113;
-  --red: #a51f2b;
-  --text: #f7eeee;
-  --muted: #c4abad;
-  --font: Georgia, serif;
-}
+:root{--red:#f21c32;--red2:#a90820;--ink:#100407;--wine:#350812;--cream:#fff5f3;--muted:#cdb9bd;--line:#77202c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#1b0509;color:var(--cream);font-family:Arial,Helvetica,sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}
+.page{max-width:1500px;margin:auto;overflow:hidden;background:radial-gradient(ellipse at 75% 17%,#6b0c1c66,transparent 35%),linear-gradient(130deg,#100407,#300811 56%,#170408)}
+header{height:76px;padding:0 5.2%;display:flex;align-items:center;justify-content:space-between;background:#100407d9;border-bottom:1px solid #ffffff14;position:relative;z-index:5}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1.5px}.logo span{color:var(--red)}nav{display:flex;gap:clamp(24px,4.8vw,70px)}nav a{font-size:14px;padding:16px 4px;position:relative}nav a:hover:after,nav a:first-child:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.actions{display:flex;gap:12px}.icon{width:38px;height:38px;border:1px solid #bdaeb0;border-radius:50%;color:white;background:transparent;font-size:18px}
+.hero{min-height:610px;display:grid;grid-template-columns:.88fr 1.22fr .7fr;gap:15px;align-items:center;padding:48px 5.5% 110px;position:relative;background:radial-gradient(ellipse at 58% 55%,#9c102b52,transparent 42%),linear-gradient(110deg,#160509,#450b16 58%,#1c0509)}
+.hero-copy{z-index:2}.eyebrow{font-size:11px;letter-spacing:.37em;color:#e6c8cc;text-transform:uppercase;margin-bottom:22px}.hero h1{font:500 clamp(50px,6vw,84px)/.94 Georgia,serif;letter-spacing:-.045em;text-transform:uppercase;margin:0}.hero h1 em{color:#ff3147;font-style:italic}.swoosh{height:3px;width:83%;margin:24px 0;background:linear-gradient(90deg,#ff1b36,transparent);border-radius:100%}.hero-copy p{font-size:14px;line-height:1.7;color:#e3d1d4;max-width:370px}.cta{margin-top:22px;border:1px solid #ff4658;border-radius:30px;padding:13px 23px;color:white;background:linear-gradient(110deg,#fa1c35,#a7061d);box-shadow:0 7px 24px #f10d2c35}.cta:hover{filter:brightness(1.15)}
+.visual{height:470px;position:relative;display:flex;align-items:center;justify-content:center}.visual:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#f0163a;filter:blur(100px);opacity:.24}.visual:after{content:"";position:absolute;bottom:12px;width:95%;height:26px;background:radial-gradient(ellipse,#ff5366aa,transparent 70%);filter:blur(12px)}
+.bottle-img{position:relative;z-index:1;width:min(100%,390px);height:440px;object-fit:contain;filter:drop-shadow(0 28px 20px #000a);transition:opacity .18s,transform .3s}.bottle-img.changing{opacity:.2;transform:translateY(8px) scale(.97)}
+.details{border-left:1px solid #ffffff55;padding:12px 0 12px 26px;z-index:2}.details .name{font-size:23px;margin-bottom:5px}.details .type{font-size:13px;color:#d4c1c5}.rating{color:#ffd02b;letter-spacing:2px;margin:16px 0 7px}.rating span{color:#d7c4c7;font-size:12px;letter-spacing:0}.price{font-size:35px;font-weight:700;margin:10px 0 18px}.spec{font-size:13px;color:#e1d0d2;margin:13px 0}.buy{width:100%;margin-top:15px;border:1px solid #ff6573;border-radius:10px;padding:15px 10px;color:white;background:linear-gradient(110deg,#ff253d,#b90820);box-shadow:0 7px 22px #f00e2c40}
+.selector{position:absolute;left:28%;right:20%;bottom:27px;height:78px;border:1px solid #c12b40;border-radius:60px;background:#160408b8;display:flex;align-items:center;justify-content:space-evenly;z-index:3}.selector button{min-width:116px;padding:9px 17px;border:1px solid #79303b;border-radius:9px;color:white;background:#280810}.selector button.active{background:#ed1731;border-color:#ff6b79;box-shadow:0 0 18px #f21c32}
+.collection{padding:68px 5.5%;background:#100508}.section-heading{text-align:center;margin-bottom:34px}.section-heading small{font-size:10px;letter-spacing:.38em;color:#f17a88}.section-heading h2{font:500 clamp(30px,4vw,47px) Georgia,serif;margin:12px 0}.section-heading p{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:220px;border:1px solid #61202e;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#330a13,#100508);transition:.25s}.product-card:hover{transform:translateY(-5px);border-color:#fa3b50}.product-art{height:220px;display:grid;place-items:center;background:radial-gradient(circle,var(--glow),transparent 68%)}.product-art img{width:100%;height:200px;object-fit:contain;filter:drop-shadow(0 17px 12px #0009)}.product-info{padding:12px}.product-info h3{font:italic 23px Georgia,serif;margin:0 0 8px}.product-info p{font-size:12px;color:#cdbbc0}.product-info strong{display:block;margin:17px 0}.small{border:1px solid #e63b50;background:transparent;color:white;border-radius:7px;padding:8px 13px}
+.story{padding:75px 7%;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:radial-gradient(ellipse at 15% 50%,#6c0c20,transparent 48%),#190609}.story-art{height:320px;border:1px solid #722839;border-radius:15px;background:radial-gradient(circle at 50% 42%,#7b1025,#21070d 68%);display:grid;place-items:center}.story-art img{height:280px;width:80%;object-fit:contain;filter:drop-shadow(0 18px 14px #0009)}.story h2{font:500 clamp(35px,4vw,54px)/1.08 Georgia,serif;margin:12px 0}.story p{font-size:14px;line-height:1.8;color:#d2bec2}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:34px 7%;text-align:center;background:#0d0507;border-top:1px solid #51202a;border-bottom:1px solid #51202a}.benefits i{font-style:normal;font-size:28px;color:#ff596d}.benefits b{display:block;font-size:12px;letter-spacing:.13em;margin:9px}.benefits p{font-size:12px;color:#bdaeb0}
+.contact{padding:50px 7%;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;background:linear-gradient(100deg,#430913,#190609)}.contact h2{font:500 35px Georgia,serif;margin:9px 0}.contact p{font-size:13px;color:#cdbdc0}.form{display:flex;gap:9px}.form input{flex:1;min-width:0;background:#160609;border:1px solid #8e3a47;color:white;padding:15px;border-radius:6px}.form button{border:0;border-radius:6px;padding:0 18px;color:white;background:#ed1b2d}
+footer{padding:42px 6% 22px;background:#090406}.foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:20px}.foot h4{font-size:11px;letter-spacing:.2em;color:#ff6875}.foot a{display:block;color:#bdaeb0;font-size:12px;margin:12px 0}.copyright{border-top:1px solid #382027;padding-top:18px;margin-top:27px;color:#98898d;font-size:11px;display:flex;justify-content:space-between}
+.toast{position:fixed;right:22px;bottom:22px;background:#f11a2d;color:white;padding:13px 18px;border-radius:8px;opacity:0;transition:.2s;z-index:9}.toast.show{opacity:1}
+@media(max-width:950px){.hero{grid-template-columns:.9fr 1fr;padding-bottom:115px}.details{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;border-left:0;border-top:1px solid #ffffff40;padding:18px 0 0;margin-top:-5px}.buy{grid-column:2;grid-row:1/5}.selector{left:14%;right:14%}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){header{height:66px;padding:0 17px}.logo{font-size:25px}nav{display:none}.hero{display:flex;flex-direction:column;align-items:stretch;padding:38px 20px 135px;gap:0}.hero h1{font-size:55px}.visual{height:350px}.bottle-img{height:335px}.details{display:block;margin:0}.buy{width:100%}.selector{left:3%;right:3%;bottom:20px;height:74px}.selector button{min-width:0;padding:8px 11px;font-size:11px}.grid{grid-template-columns:1fr}.product-card{min-height:185px}.product-art{height:185px}.story{grid-template-columns:1fr;gap:25px;padding:48px 22px}.story-art{height:255px}.story-art img{height:225px}.benefits{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:42px 22px}.form{flex-direction:column}.form button{padding:14px}.foot{grid-template-columns:1fr 1fr}.copyright{display:block;line-height:2}}
 
-* { box-sizing: border-box; }
+/* Integrated admin panel — does not alter the public Gen-Z layout */
+#genzAdmin{display:none;min-height:100vh;background:#0b080a;color:#fff;font-family:Inter,Arial,sans-serif;padding:24px}
+#genzAdmin *{box-sizing:border-box}#genzAdmin .adm-shell{max-width:1250px;margin:auto}
+#genzAdmin .adm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+#genzAdmin .adm-brand{font-size:25px;font-weight:800}.adm-brand span{color:#f21c32}
+#genzAdmin .adm-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
+#genzAdmin .adm-side,#genzAdmin .adm-panel{background:#171014;border:1px solid #48202a;border-radius:14px;padding:16px}
+#genzAdmin .adm-side button{display:block;width:100%;text-align:left;margin:4px 0;padding:12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#d9cbd0}
+#genzAdmin .adm-side button.active,#genzAdmin .adm-side button:hover{background:#3a0c18;border-color:#a51c34;color:white}
+#genzAdmin .adm-panel h2{font:600 25px Georgia,serif;margin:4px 0 8px}#genzAdmin .adm-help{color:#bdaeb3;font-size:13px;line-height:1.6;margin:0 0 20px}
+#genzAdmin .adm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#genzAdmin .adm-field{display:flex;flex-direction:column;gap:7px;margin:0 0 13px}#genzAdmin label{font-size:12px;color:#d7c3c9}
+#genzAdmin input,#genzAdmin textarea,#genzAdmin select{width:100%;background:#0e090c;border:1px solid #59303a;color:#fff;border-radius:7px;padding:11px;min-width:0}
+#genzAdmin input[type=color]{height:43px;padding:4px}#genzAdmin textarea{min-height:85px;resize:vertical}
+#genzAdmin .adm-btn{border:1px solid #fa5065;background:linear-gradient(110deg,#f21c32,#a90820);color:#fff;border-radius:8px;padding:11px 16px;margin:5px 6px 5px 0}
+#genzAdmin .adm-btn.alt{background:#2b1720;border-color:#69313e}#genzAdmin .adm-product{padding:15px;border:1px solid #57303b;border-radius:10px;margin:12px 0;background:#10090d}
+#genzAdmin .adm-status{font-size:13px;color:#ffc4cc;margin-top:12px;min-height:20px}#genzAdmin .adm-login{max-width:440px;margin:70px auto;background:#171014;border:1px solid #48202a;border-radius:14px;padding:25px}
+#genzAdmin .adm-hidden{display:none!important}#genzAdmin .adm-top-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#genzAdmin{padding:12px}#genzAdmin .adm-layout{grid-template-columns:1fr}#genzAdmin .adm-side{display:flex;overflow:auto;gap:5px}#genzAdmin .adm-side button{white-space:nowrap;width:auto}#genzAdmin .adm-grid{grid-template-columns:1fr}}
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-}
-
-button, input, textarea, select { font: inherit; }
-
-button { cursor: pointer; }
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 7%;
-  border-bottom: 1px solid #382326;
-  position: sticky;
-  top: 0;
-  background: #100b0cf2;
-  z-index: 5;
-}
-
-.logo {
-  font-size: 22px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-nav { display: flex; gap: 24px; }
-
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.hero {
-  min-height: 580px;
-  padding: 90px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  background:
-    radial-gradient(circle at 80% 45%, #70202b55, transparent 35%),
-    linear-gradient(120deg, #100b0c, #211013);
-}
-
-.hero-content { max-width: 570px; }
-
-.eyebrow {
-  color: #d66b75;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.08;
-  margin: 20px 0;
-}
-
-p { color: var(--muted); line-height: 1.8; }
-
-.primary-btn {
-  display: inline-block;
-  background: var(--red);
-  color: white;
-  padding: 15px 27px;
-  border: 0;
-  text-decoration: none;
-  margin-top: 18px;
-}
-
-.hero-image {
-  width: min(360px, 40%);
-  max-height: 440px;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 35px #000);
-}
-
-section { padding: 75px 8%; }
-
-.section-heading {
-  text-align: center;
-  font-size: 38px;
-  margin: 0 0 12px;
-}
-
-.section-sub {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-
-.product {
-  background: var(--surface);
-  padding: 18px;
-  text-align: center;
-  border: 1px solid #382326;
-}
-
-.product img {
-  width: 100%;
-  height: 230px;
-  object-fit: contain;
-}
-
-.product h3 { margin-bottom: 5px; }
-
-.product-price {
-  color: #e77b83;
-  font-size: 20px;
-}
-
-.product-size {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.story {
-  background: #1a1012;
-  text-align: center;
-}
-
-.story-content {
-  max-width: 760px;
-  margin: auto;
-}
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  text-align: center;
-}
-
-.benefit {
-  padding: 25px;
-  background: var(--surface);
-  border: 1px solid #382326;
-}
-
-.contact {
-  text-align: center;
-  background: #211013;
-}
-
-footer {
-  padding: 30px 8%;
-  text-align: center;
-  border-top: 1px solid #382326;
-  color: var(--muted);
-}
-
-@media(max-width: 800px) {
-  header { flex-wrap: wrap; gap: 15px; }
-  nav { gap: 12px; flex-wrap: wrap; }
-  .hero { flex-direction: column; text-align: center; }
-  .hero-image { width: 75%; }
-  .products { grid-template-columns: repeat(2, 1fr); }
-  .benefits { grid-template-columns: 1fr; }
-}
-
-@media(max-width: 450px) {
-  .products { grid-template-columns: 1fr; }
-}
-
-/* ADMIN PANEL */
-
-#adminApp {
-  display: none;
-  min-height: 100vh;
-  background: #101114;
-  color: #f5f5f5;
-  font-family: Arial, sans-serif;
-  padding: 25px;
-}
-
-.admin-wrap {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.admin-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
-}
-
-.admin-card {
-  background: #1b1d23;
-  border: 1px solid #30333c;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 20px;
-}
-
-.admin-card h2 {
-  margin-top: 0;
-  font-size: 20px;
-}
-
-.admin-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.admin-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.admin-field label {
-  font-size: 13px;
-  color: #c2c5ce;
-}
-
-.admin-field input,
-.admin-field textarea,
-.admin-field select {
-  width: 100%;
-  padding: 11px;
-  border-radius: 7px;
-  border: 1px solid #414550;
-  background: #101217;
-  color: white;
-}
-
-.admin-field textarea { min-height: 85px; }
-
-.admin-button {
-  background: #a51f2b;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 18px;
-  margin: 5px 5px 5px 0;
-}
-
-.admin-button.secondary { background: #353944; }
-
-.admin-button:disabled { opacity: .5; cursor: not-allowed; }
-
-.admin-note {
-  color: #aeb4c0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-#loginBox {
-  max-width: 420px;
-  margin: 70px auto;
-}
-
-#adminDashboard { display: none; }
-
-.admin-status {
-  color: #a9d8a9;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-.product-admin {
-  border: 1px solid #414550;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 8px;
-}
-
-@media(max-width: 650px) {
-  .admin-grid { grid-template-columns: 1fr; }
-  #adminApp { padding: 12px; }
-}
 </style>
 </head>
-
 <body>
-
-<!-- PUBLIC WEBSITE -->
-
-<div id="publicSite">
-
-<header>
-  <div class="logo" id="brandName">THE NIGHT TREASURE</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Collection</a>
-    <a href="#about">Our Story</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow" id="heroTag">A fragrance to remember</div>
-    <h1 id="heroTitle">The Night Treasure</h1>
-    <p id="heroDescription">
-      Discover fragrances that express your personality.
-      Make every moment unforgettable.
-    </p>
-    <a href="#products" class="primary-btn" id="heroButton">Explore Collection</a>
-  </div>
-  <img id="heroImage" class="hero-image" src="daisy.png" alt="Featured perfume">
+<div class="page">
+<header><a class="logo" href="#home">Gen-Z<span>.</span></a><nav><a href="#home">Home</a><a href="#story">About</a><a href="#collection">Shop</a><a href="#collection">Products⌄</a><a href="#contact">Contact</a></nav><div class="actions"><button class="icon" aria-label="Search" onclick="document.querySelector('#collection').scrollIntoView()">⌕</button><button class="icon" aria-label="Account" onclick="notify('Account feature can be connected later')">♙</button><button class="icon" aria-label="Cart" onclick="notify('Cart contains '+cart+' item(s)')">♧</button><a class="icon admin-entry" href="?admin" aria-label="Open admin panel" title="Admin panel" style="display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border-color:#ff4658;color:#ff8794">ADM</a></div></header>
+<main id="home">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">Premium fragrances</div><h1 id="heroTitle">The<br><em>Night</em><br>Treasure</h1><div class="swoosh"></div><p id="heroDesc">The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.</p><button class="cta" onclick="document.querySelector('#collection').scrollIntoView()">Explore Collection　→</button></div>
+<div class="visual"><img class="bottle-img" id="heroBottle" src="assets/daisy.png" alt="Daisy Gen-Z perfume bottle"><div></div></div>
+<div class="details"><div class="name" id="detailName">Daisy</div><div class="type">Eau de Parfum</div><div class="rating">★★★★★ <span>(4.9/5)</span></div><div class="price" id="detailPrice">$100.45</div><div class="spec" id="detailSize">♧　30 ml</div><div class="spec">◷　Long Lasting (12+ Hrs)</div><div class="spec" id="detailMood">✧　Floral · Fresh · Elegant</div><button class="buy" onclick="addCart()">♧　Add to Cart +</button></div>
+<div class="selector"><button class="active" data-key="daisy" onclick="selectProduct('daisy')">DAISY</button><button data-key="guerlain" onclick="selectProduct('guerlain')">GUERLAIN</button><button data-key="shalimar" onclick="selectProduct('shalimar')">SHALIMAR</button><button data-key="noir" onclick="selectProduct('noir')">NOIR</button></div>
 </section>
-
-<section id="products">
-  <h2 class="section-heading" id="productsHeading">Our Collection</h2>
-  <p class="section-sub" id="productsSubtitle">Find your signature fragrance.</p>
-  <div class="products" id="productList"></div>
-</section>
-
-<section class="story" id="about">
-  <div class="story-content">
-    <div class="eyebrow" id="aboutTag">Our Story</div>
-    <h2 class="section-heading" id="aboutHeading">More Than Just A Fragrance</h2>
-    <p id="aboutDescription">
-      A fragrance is more than a scent. It is a memory,
-      a feeling and a part of your identity.
-    </p>
-  </div>
-</section>
-
-<section>
-  <h2 class="section-heading" id="benefitsHeading">Why Choose Us?</h2>
-  <p class="section-sub" id="benefitsSubtitle">The details make the difference.</p>
-  <div class="benefits" id="benefitsList"></div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="eyebrow" id="contactTag">Stay Connected</div>
-  <h2 class="section-heading" id="contactHeading">Find Your Signature Scent</h2>
-  <p id="contactDescription">Discover the fragrance that speaks for you.</p>
-  <a href="#" class="primary-btn" id="contactButton">Contact Us</a>
-</section>
+<section class="collection" id="collection"><div class="section-heading"><small>OUR COLLECTION</small><h2>Signature fragrances</h2><p>A curated range of premium fragrances for every mood.</p></div><div class="grid">
+<article class="product-card"><div class="product-art" style="--glow:#7d1027"><img src="assets/daisy.png" alt="Daisy perfume bottle"></div><div class="product-info"><h3>Daisy</h3><p>Eau de Parfum · 30 ml</p><strong>$100.45</strong><button class="small" onclick="selectProduct('daisy');window.scrollTo({top:0,behavior:'smooth'})">VIEW ↗</button></div></article>
+<article class="product-card"><div class="product-art" style="--glow:#8a3449"><img src="assets/guerlain.png" alt="Guerlain perfume bottle"></div><div class="product-info"><h3>Guerlain</h3><p>Eau de Parfum · 30 ml</p><strong>$120.00</strong><button class="small" onclick="selectProduct('guerlain');window.scrollTo({top:0,behavior:'smooth'})">VIEW ↗</button></div></article>
+<article class="product-card"><div class="product-art" style="--glow:#80501c"><img src="assets/shalimar.png" alt="Shalimar perfume bottle"></div><div class="product-info"><h3>Shalimar</h3><p>Eau de Parfum · 30 ml</p><strong>$135.00</strong><button class="small" onclick="selectProduct('shalimar');window.scrollTo({top:0,behavior:'smooth'})">VIEW ↗</button></div></article>
+</div></section>
+<section class="story" id="story"><div class="story-art"><img src="assets/noir.png" alt="Noir Gen-Z perfume bottle"></div><div><div class="eyebrow">About Gen-Z</div><h2>Not just a scent.<br><span style="color:#ff4050">Your identity.</span></h2><p>Gen-Z is for people who express themselves without holding back. Fresh, bold, playful or mysterious — your scent should move with you.</p><p>Discover a fragrance that feels like you and make every moment your own.</p><button class="cta" onclick="document.querySelector('#collection').scrollIntoView()">DISCOVER THE COLLECTION ↗</button></div></section>
+<section class="benefits"><div><i>✧</i><b>MEMORABLE SCENTS</b><p>Fragrances with a personality of their own.</p></div><div><i>◇</i><b>MADE FOR EVERY MOOD</b><p>Find a scent for every side of you.</p></div><div><i>∞</i><b>YOUR SIGNATURE</b><p>Make every entrance unforgettable.</p></div></section>
+<section class="contact" id="contact"><div><div class="eyebrow">Stay connected</div><h2>Get the Gen-Z drop.</h2><p>New launches and fragrance updates, delivered occasionally.</p></div><form class="form" onsubmit="event.preventDefault();notify('Thanks for subscribing!')"><input type="email" placeholder="Your email address" required><button>SUBSCRIBE ↗</button></form></section>
 </main>
-
-<footer>
-  <div id="footerBrand">THE NIGHT TREASURE</div>
-  <p id="footerText">A fragrance that stays with you.</p>
-  <small id="footerCopyright">© 2026 The Night Treasure. All rights reserved.</small>
-</footer>
-
+<footer><div class="foot"><div><div class="logo">Gen-Z<span>.</span></div><p style="font-size:12px;color:#a9979a">Find your scent. Own your moment.</p></div><div><h4>DISCOVER</h4><a href="#collection">Shop fragrances</a><a href="#home">Featured scent</a><a href="#story">Our story</a></div><div><h4>SUPPORT</h4><a href="#contact">Contact</a><a href="#contact">FAQs</a><a href="#contact">Delivery</a></div><div><h4>FOLLOW</h4><a href="#contact">Instagram ↗</a><a href="#contact">TikTok ↗</a><a href="#contact">Pinterest ↗</a></div></div><div class="copyright"><span>© 2026 Gen-Z Fragrances. All rights reserved.</span><span>Privacy　·　Terms　·　<a href="?admin" style="display:inline;color:#ff6875">Admin Login</a></span></div></footer>
 </div>
+<div class="toast" id="toast"></div>
 
-<!-- ADMIN PANEL -->
-
-<div id="adminApp">
-<div class="admin-wrap">
-
-  <div class="admin-top">
-    <div>
-      <h1 style="font-size:28px;margin:0">Website Admin</h1>
-      <p class="admin-note">Manage your perfume website from one place.</p>
-    </div>
-    <button class="admin-button secondary" id="logoutBtn" style="display:none">
-      Logout
-    </button>
+<div id="genzAdmin">
+ <div class="adm-shell">
+  <div class="adm-head"><div class="adm-brand">Gen-Z<span>.</span> <small style="font-size:12px;color:#bdaeb3;font-weight:400">/ WEBSITE CONTROL</small></div><div class="adm-top-actions"><button class="adm-btn alt" id="admViewSite">View website</button><button class="adm-btn alt" id="admLogout">Logout</button></div></div>
+  <div id="admLogin" class="adm-login"><h2 style="font:600 28px Georgia,serif">Admin Login</h2><p class="adm-help">Sign in with the Supabase admin account authorised for this website.</p><div class="adm-field"><label>Email</label><input id="admEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="adm-field"><label>Password</label><input id="admPassword" type="password" autocomplete="current-password" placeholder="Password"></div><button class="adm-btn" id="admLoginBtn">Login to dashboard</button><div class="adm-status" id="admLoginStatus"></div></div>
+  <div class="adm-layout adm-hidden" id="admWorkspace">
+   <aside class="adm-side" id="admTabs"><button class="active" data-tab="general">Brand & Theme</button><button data-tab="hero">Hero Section</button><button data-tab="products">Products</button><button data-tab="story">About Section</button><button data-tab="benefits">Benefits</button><button data-tab="contact">Contact</button><button data-tab="footer">Footer</button><button data-tab="publish">Save & Publish</button></aside>
+   <section class="adm-panel">
+    <div id="admEditor"></div>
+    <div class="adm-status" id="admStatus"></div>
+   </section>
   </div>
-
-  <div id="loginBox" class="admin-card">
-    <h2>Admin Login</h2>
-    <p class="admin-note">Login with your authorised Supabase account.</p>
-
-    <div class="admin-field">
-      <label>Email</label>
-      <input id="adminEmail" type="email" placeholder="Admin email">
-    </div>
-
-    <br>
-
-    <div class="admin-field">
-      <label>Password</label>
-      <input id="adminPassword" type="password" placeholder="Password">
-    </div>
-
-    <br>
-    <button class="admin-button" id="loginBtn">Login</button>
-    <div id="loginStatus" class="admin-status"></div>
-  </div>
-
-  <div id="adminDashboard">
-
-    <div class="admin-card">
-      <h2>Website Settings</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Brand Name</label>
-          <input data-field="brand">
-        </div>
-        <div class="admin-field">
-          <label>Website Font</label>
-          <select data-field="font">
-            <option value="Georgia, serif">Georgia</option>
-            <option value="Arial, sans-serif">Arial</option>
-            <option value="'Times New Roman', serif">Times New Roman</option>
-            <option value="Verdana, sans-serif">Verdana</option>
-            <option value="'Courier New', monospace">Courier New</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label>Background Color</label>
-          <input type="color" data-field="bg">
-        </div>
-        <div class="admin-field">
-          <label>Card Background</label>
-          <input type="color" data-field="surface">
-        </div>
-        <div class="admin-field">
-          <label>Primary/Button Color</label>
-          <input type="color" data-field="red">
-        </div>
-        <div class="admin-field">
-          <label>Text Color</label>
-          <input type="color" data-field="text">
-        </div>
-        <div class="admin-field">
-          <label>Muted Text Color</label>
-          <input type="color" data-field="muted">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Header & Hero Editor</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Hero Small Heading</label>
-          <input data-field="heroTag">
-        </div>
-        <div class="admin-field">
-          <label>Hero Main Heading</label>
-          <input data-field="heroTitle">
-        </div>
-        <div class="admin-field">
-          <label>Hero Description</label>
-          <textarea data-field="heroDescription"></textarea>
-        </div>
-        <div class="admin-field">
-          <label>Hero Button Text</label>
-          <input data-field="heroButton">
-        </div>
-        <div class="admin-field">
-          <label>Hero Font Size (px)</label>
-          <input type="number" min="20" max="110" data-field="heroSize">
-        </div>
-        <div class="admin-field">
-          <label>Hero Image URL</label>
-          <input data-field="heroImage" placeholder="Image URL">
-        </div>
-      </div>
-      <br>
-      <label class="admin-note">Or upload a new hero image:</label>
-      <input type="file" id="heroUpload" accept="image/*">
-      <button class="admin-button secondary" id="uploadHeroBtn">Upload Hero Image</button>
-    </div>
-
-    <div class="admin-card">
-      <h2>Collection Section</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Section Heading</label>
-          <input data-field="productsHeading">
-        </div>
-        <div class="admin-field">
-          <label>Section Subtitle</label>
-          <input data-field="productsSubtitle">
-        </div>
-        <div class="admin-field">
-          <label>Heading Font Size (px)</label>
-          <input type="number" min="18" max="70" data-field="productsSize">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Product Manager</h2>
-      <p class="admin-note">Edit product details, prices, sizes and images.</p>
-      <div id="productEditor"></div>
-      <button class="admin-button secondary" id="addProductBtn">+ Add Product</button>
-    </div>
-
-    <div class="admin-card">
-      <h2>About Section</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Small Heading</label>
-          <input data-field="aboutTag">
-        </div>
-        <div class="admin-field">
-          <label>Main Heading</label>
-          <input data-field="aboutHeading">
-        </div>
-        <div class="admin-field">
-          <label>Description</label>
-          <textarea data-field="aboutDescription"></textarea>
-        </div>
-        <div class="admin-field">
-          <label>Heading Font Size (px)</label>
-          <input type="number" min="18" max="70" data-field="aboutSize">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Benefits Section</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Section Heading</label>
-          <input data-field="benefitsHeading">
-        </div>
-        <div class="admin-field">
-          <label>Subtitle</label>
-          <input data-field="benefitsSubtitle">
-        </div>
-      </div>
-      <div id="benefitEditor"></div>
-      <button class="admin-button secondary" id="addBenefitBtn">+ Add Benefit</button>
-    </div>
-
-    <div class="admin-card">
-      <h2>Contact Section</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Small Heading</label>
-          <input data-field="contactTag">
-        </div>
-        <div class="admin-field">
-          <label>Main Heading</label>
-          <input data-field="contactHeading">
-        </div>
-        <div class="admin-field">
-          <label>Description</label>
-          <textarea data-field="contactDescription"></textarea>
-        </div>
-        <div class="admin-field">
-          <label>Button Text</label>
-          <input data-field="contactButton">
-        </div>
-        <div class="admin-field">
-          <label>Contact Link (WhatsApp or website URL)</label>
-          <input data-field="contactLink">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Footer Editor</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Footer Brand</label>
-          <input data-field="footerBrand">
-        </div>
-        <div class="admin-field">
-          <label>Footer Text</label>
-          <input data-field="footerText">
-        </div>
-        <div class="admin-field">
-          <label>Copyright Text</label>
-          <input data-field="footerCopyright">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Typography Controls</h2>
-      <div class="admin-grid">
-        <div class="admin-field">
-          <label>Body Font Size (px)</label>
-          <input type="number" min="12" max="24" data-field="bodySize">
-        </div>
-        <div class="admin-field">
-          <label>Product Heading Size (px)</label>
-          <input type="number" min="14" max="40" data-field="productSize">
-        </div>
-        <div class="admin-field">
-          <label>Product Description Size (px)</label>
-          <input type="number" min="10" max="24" data-field="descriptionSize">
-        </div>
-        <div class="admin-field">
-          <label>Button Font Size (px)</label>
-          <input type="number" min="10" max="24" data-field="buttonSize">
-        </div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Publish Changes</h2>
-      <p class="admin-note">
-        Save your edits to Supabase. Your public website will load the saved content.
-      </p>
-      <button class="admin-button" id="saveBtn">Save & Publish Website</button>
-      <button class="admin-button secondary" id="previewBtn">Preview Website</button>
-      <div id="saveStatus" class="admin-status"></div>
-    </div>
-
-  </div>
-</div>
+ </div>
 </div>
 
 <script>
-/* =========================================
-   1. SUPABASE CONFIGURATION
-   ========================================= */
-
-const SUPABASE_URL = "https://mskxmvneqdvclhfygnnp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jv53Bv3XrcQIVBm3_xY1UQ_lDw_a9So";
-
-const CONFIG_READY =
-  SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_PUBLISHABLE_KEY.length > 20 &&
-  !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
-
-let db = null;
-
-if (CONFIG_READY) {
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-}
-
-/* =========================================
-   2. DEFAULT WEBSITE CONTENT
-   ========================================= */
-
-const defaultContent = {
-  brand: "THE NIGHT TREASURE",
-  font: "Georgia, serif",
-
-  bg: "#100b0c",
-  surface: "#1b1113",
-  red: "#a51f2b",
-  text: "#f7eeee",
-  muted: "#c4abad",
-
-  heroTag: "A fragrance to remember",
-  heroTitle: "The Night Treasure",
-  heroDescription: "Discover fragrances that express your personality. Make every moment unforgettable.",
-  heroButton: "Explore Collection",
-  heroImage: "daisy.png",
-  heroSize: 76,
-
-  productsHeading: "Our Collection",
-  productsSubtitle: "Find your signature fragrance.",
-  productsSize: 38,
-
-  products: [
-    {
-      name: "Daisy",
-      price: "₹999",
-      size: "50 ML",
-      description: "A beautiful everyday fragrance.",
-      image: "daisy.png"
-    },
-    {
-      name: "Guerlain",
-      price: "₹1,299",
-      size: "50 ML",
-      description: "A bold and elegant fragrance.",
-      image: "guerlain.png"
-    },
-    {
-      name: "Shalimar",
-      price: "₹1,499",
-      size: "50 ML",
-      description: "A timeless fragrance experience.",
-      image: "shalimar.png"
-    },
-    {
-      name: "Noir",
-      price: "₹1,199",
-      size: "50 ML",
-      description: "A deep and mysterious fragrance.",
-      image: "noir.png"
-    }
-  ],
-
-  aboutTag: "Our Story",
-  aboutHeading: "More Than Just A Fragrance",
-  aboutDescription: "A fragrance is more than a scent. It is a memory, a feeling and a part of your identity.",
-  aboutSize: 38,
-
-  benefitsHeading: "Why Choose Us?",
-  benefitsSubtitle: "The details make the difference.",
-  benefits: [
-    { title: "Unique Fragrances", description: "Scents that express your personality." },
-    { title: "Elegant Experience", description: "A premium fragrance experience." },
-    { title: "Made To Remember", description: "Create unforgettable memories." }
-  ],
-
-  contactTag: "Stay Connected",
-  contactHeading: "Find Your Signature Scent",
-  contactDescription: "Discover the fragrance that speaks for you.",
-  contactButton: "Contact Us",
-  contactLink: "#",
-
-  footerBrand: "THE NIGHT TREASURE",
-  footerText: "A fragrance that stays with you.",
-  footerCopyright: "© 2026 The Night Treasure. All rights reserved.",
-
-  bodySize: 16,
-  productSize: 23,
-  descriptionSize: 14,
-  buttonSize: 14
+const products={
+daisy:{name:'Daisy',title:'The<br><em>Night</em><br>Treasure',price:'$100.45',size:'30 ml',mood:'Floral · Fresh · Elegant',desc:'The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.',image:'assets/daisy.png'},
+guerlain:{name:'Guerlain',title:'The<br><em>Golden</em><br>Hour',price:'$120.00',size:'30 ml',mood:'Warm · Floral · Refined',desc:'A warm, expressive fragrance with a soft floral heart and a confident finish.',image:'assets/guerlain.png'},
+shalimar:{name:'Shalimar',title:'The<br><em>Amber</em><br>Dream',price:'$135.00',size:'30 ml',mood:'Amber · Spiced · Elegant',desc:'A rich amber fragrance with a distinctive character for unforgettable evenings.',image:'assets/shalimar.png'},
+noir:{name:'Noir',title:'The<br><em>Midnight</em><br>Code',price:'$140.00',size:'50 ml',mood:'Woody · Deep · Mysterious',desc:'A deep, modern scent with dark woods and a smooth, lasting trail.',image:'assets/noir.png'}
 };
+let current='daisy',cart=0;
+function selectProduct(key){current=key;const p=products[key],img=document.getElementById('heroBottle');img.classList.add('changing');setTimeout(()=>{img.src=p.image;img.alt=p.name+' Gen-Z perfume bottle';img.classList.remove('changing')},130);document.getElementById('heroTitle').innerHTML=p.title;document.getElementById('heroDesc').textContent=p.desc;document.getElementById('detailName').textContent=p.name;document.getElementById('detailPrice').textContent=p.price;document.getElementById('detailSize').textContent='♧　'+p.size;document.getElementById('detailMood').textContent='✧　'+p.mood;document.querySelectorAll('.selector button').forEach(b=>b.classList.toggle('active',b.dataset.key===key))}
+function addCart(){cart++;notify(products[current].name+' added to cart · '+cart+' item(s)')}
+function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script>
 
-let content = structuredClone(defaultContent);
-
-/* =========================================
-   3. PUBLIC WEBSITE RENDERING
-   ========================================= */
-
-function setText(id, value) {
-  const element = document.getElementById(id);
-  if (element) element.textContent = value ?? "";
+<script>
+/* Gen-Z admin integration. Public website markup/styles above remain the original design. */
+const GENZ_SUPABASE_URL='https://mskxmvneqdvclhfygnnp.supabase.co';
+const GENZ_SUPABASE_KEY='sb_publishable_jv53Bv3XrcQIVBm3_xY1UQ_lDw_a9So';
+const GENZ_ADMIN_MODE=new URLSearchParams(location.search).has('admin');
+const genzDb=window.supabase?.createClient(GENZ_SUPABASE_URL,GENZ_SUPABASE_KEY);
+const genzDefaults={
+ brand:'Gen-Z.',heroDesc:'The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.',
+ heroEyebrow:'Premium fragrances',heroButton:'Explore Collection　→',
+ products:{
+  daisy:{name:'Daisy',title:'The<br><em>Night</em><br>Treasure',price:'$100.45',size:'30 ml',mood:'Floral · Fresh · Elegant',desc:'The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.',image:'assets/daisy.png',type:'Eau de Parfum',rating:'4.9/5'},
+  guerlain:{name:'Guerlain',title:'The<br><em>Golden</em><br>Hour',price:'$120.00',size:'30 ml',mood:'Warm · Floral · Refined',desc:'A warm, expressive fragrance with a soft floral heart and a confident finish.',image:'assets/guerlain.png',type:'Eau de Parfum',rating:'4.9/5'},
+  shalimar:{name:'Shalimar',title:'The<br><em>Amber</em><br>Dream',price:'$135.00',size:'30 ml',mood:'Amber · Spiced · Elegant',desc:'A rich amber fragrance with a distinctive character for unforgettable evenings.',image:'assets/shalimar.png',type:'Eau de Parfum',rating:'4.9/5'},
+  noir:{name:'Noir',title:'The<br><em>Midnight</em><br>Code',price:'$140.00',size:'50 ml',mood:'Woody · Deep · Mysterious',desc:'A deep, modern scent with dark woods and a smooth, lasting trail.',image:'assets/noir.png',type:'Eau de Parfum',rating:'4.9/5'}
+ },
+ collectionEyebrow:'OUR COLLECTION',collectionTitle:'Signature fragrances',collectionDesc:'A curated range of premium fragrances for every mood.',
+ storyEyebrow:'About Gen-Z',storyTitle:'Not just a scent.<br><span style="color:#ff4050">Your identity.</span>',storyP1:'Gen-Z is for people who express themselves without holding back. Fresh, bold, playful or mysterious — your scent should move with you.',storyP2:'Discover a fragrance that feels like you and make every moment your own.',storyImage:'assets/noir.png',storyButton:'DISCOVER THE COLLECTION ↗',
+ benefits:[{icon:'✧',title:'MEMORABLE SCENTS',desc:'Fragrances with a personality of their own.'},{icon:'◇',title:'MADE FOR EVERY MOOD',desc:'Find a scent for every side of you.'},{icon:'∞',title:'YOUR SIGNATURE',desc:'Make every entrance unforgettable.'}],
+ contactEyebrow:'Stay connected',contactTitle:'Get the Gen-Z drop.',contactDesc:'New launches and fragrance updates, delivered occasionally.',contactButton:'SUBSCRIBE ↗',
+ footerTagline:'Find your scent. Own your moment.',footerGroups:[{heading:'DISCOVER',links:['Shop fragrances','Featured scent','Our story']},{heading:'SUPPORT',links:['Contact','FAQs','Delivery']},{heading:'FOLLOW',links:['Instagram ↗','TikTok ↗','Pinterest ↗']}],copyright:'© 2026 Gen-Z Fragrances. All rights reserved.',legal:'Privacy　·　Terms',
+ colors:{red:'#f21c32',red2:'#a90820',ink:'#100407',wine:'#350812',cream:'#fff5f3',muted:'#cdb9bd',line:'#77202c'},fonts:{body:'Arial,Helvetica,sans-serif',display:'Georgia,serif'},sizes:{body:14,hero:84,section:47,product:23},
+ nav:['Home','About','Shop','Products⌄','Contact']
+};
+let genzContent=structuredClone(genzDefaults);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mergeDeep(a,b){if(!b||typeof b!=='object'||Array.isArray(b))return b??a;const o=structuredClone(a);for(const k of Object.keys(b))o[k]=(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==='object')?mergeDeep(o[k],b[k]):b[k];return o}
+function applyGenzContent(){const c=genzContent;document.querySelector('.logo').innerHTML=esc(c.brand).replace(/(\.)$/,'<span>.</span>');document.querySelectorAll('.hero-copy .eyebrow')[0].textContent=c.heroEyebrow; $('heroDesc').textContent=c.heroDesc; const heroBtn=document.querySelector('.hero-copy .cta');heroBtn.textContent=c.heroButton;
+ const root=document.documentElement;Object.entries(c.colors).forEach(([k,v])=>root.style.setProperty('--'+k,v));document.body.style.fontFamily=c.fonts.body;document.body.style.fontSize=(+c.sizes.body||14)+'px';document.querySelector('.hero h1').style.fontSize=`clamp(50px,6vw,${+c.sizes.hero||84}px)`;
+ const prod=c.products;document.querySelectorAll('.selector button').forEach(b=>{const p=prod[b.dataset.key];if(p)b.textContent=p.name.toUpperCase()});
+ const active=prod[current]||prod.daisy;$('heroTitle').innerHTML=active.title;$('heroBottle').src=active.image;$('heroBottle').alt=active.name+' Gen-Z perfume bottle';$('detailName').textContent=active.name;$('detailPrice').textContent=active.price;$('detailSize').textContent='♧　'+active.size;$('detailMood').textContent='✧　'+active.mood;
+ const heading=document.querySelector('.collection .section-heading');heading.querySelector('small').textContent=c.collectionEyebrow;heading.querySelector('h2').textContent=c.collectionTitle;heading.querySelector('p').textContent=c.collectionDesc;heading.querySelector('h2').style.fontSize=(+c.sizes.section||47)+'px';
+ const cards=document.querySelectorAll('.product-card');['daisy','guerlain','shalimar'].forEach((key,i)=>{const p=prod[key],card=cards[i];if(!p||!card)return;card.querySelector('img').src=p.image;card.querySelector('img').alt=p.name+' perfume bottle';card.querySelector('h3').textContent=p.name;card.querySelector('.product-info p').textContent=p.type+' · '+p.size;card.querySelector('strong').textContent=p.price;});
+ const story=document.querySelector('.story');story.querySelector('.story-art img').src=c.storyImage;story.querySelector('.eyebrow').textContent=c.storyEyebrow;story.querySelector('h2').innerHTML=c.storyTitle;const sp=story.querySelectorAll('p');sp[0].textContent=c.storyP1;sp[1].textContent=c.storyP2;story.querySelector('.cta').textContent=c.storyButton;
+ document.querySelectorAll('.benefits>div').forEach((el,i)=>{const b=c.benefits[i];if(!b)return;el.querySelector('i').textContent=b.icon;el.querySelector('b').textContent=b.title;el.querySelector('p').textContent=b.desc});
+ const contact=document.querySelector('.contact');contact.querySelector('.eyebrow').textContent=c.contactEyebrow;contact.querySelector('h2').textContent=c.contactTitle;contact.querySelector('p').textContent=c.contactDesc;contact.querySelector('form button').textContent=c.contactButton;
+ const foot=document.querySelector('footer');foot.querySelector('.foot>div:first-child .logo').innerHTML=esc(c.brand).replace(/\.$/,'<span>.</span>');foot.querySelector('.foot>div:first-child p').textContent=c.footerTagline;const groups=foot.querySelectorAll('.foot>div:not(:first-child)');c.footerGroups.forEach((g,i)=>{if(!groups[i])return;groups[i].querySelector('h4').textContent=g.heading;groups[i].querySelectorAll('a').forEach((a,j)=>{if(g.links[j])a.textContent=g.links[j]})});const cp=foot.querySelector('.copyright');cp.children[0].textContent=c.copyright;cp.children[1].textContent=c.legal;
 }
-
-function renderWebsite() {
-  document.documentElement.style.setProperty("--bg", content.bg);
-  document.documentElement.style.setProperty("--surface", content.surface);
-  document.documentElement.style.setProperty("--red", content.red);
-  document.documentElement.style.setProperty("--text", content.text);
-  document.documentElement.style.setProperty("--muted", content.muted);
-  document.documentElement.style.setProperty("--font", content.font);
-
-  document.body.style.fontSize = Number(content.bodySize || 16) + "px";
-
-  setText("brandName", content.brand);
-  setText("heroTag", content.heroTag);
-  setText("heroTitle", content.heroTitle);
-  setText("heroDescription", content.heroDescription);
-  setText("heroButton", content.heroButton);
-
-  const heroImage = document.getElementById("heroImage");
-  heroImage.src = content.heroImage || "daisy.png";
-
-  document.getElementById("heroTitle").style.fontSize =
-    `clamp(42px, 6vw, ${Number(content.heroSize || 76)}px)`;
-
-  setText("productsHeading", content.productsHeading);
-  setText("productsSubtitle", content.productsSubtitle);
-  document.getElementById("productsHeading").style.fontSize =
-    Number(content.productsSize || 38) + "px";
-
-  const productList = document.getElementById("productList");
-  productList.replaceChildren();
-
-  (content.products || []).forEach(product => {
-    const card = document.createElement("article");
-    card.className = "product";
-
-    const img = document.createElement("img");
-    img.src = product.image || "";
-    img.alt = product.name || "Perfume";
-
-    const name = document.createElement("h3");
-    name.textContent = product.name || "";
-    name.style.fontSize = Number(content.productSize || 23) + "px";
-
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
-    description.style.fontSize = Number(content.descriptionSize || 14) + "px";
-
-    const price = document.createElement("div");
-    price.className = "product-price";
-    price.textContent = product.price || "";
-
-    const size = document.createElement("div");
-    size.className = "product-size";
-    size.textContent = product.size || "";
-
-    card.append(img, name, description, price, size);
-    productList.appendChild(card);
-  });
-
-  setText("aboutTag", content.aboutTag);
-  setText("aboutHeading", content.aboutHeading);
-  setText("aboutDescription", content.aboutDescription);
-  document.getElementById("aboutHeading").style.fontSize =
-    Number(content.aboutSize || 38) + "px";
-
-  setText("benefitsHeading", content.benefitsHeading);
-  setText("benefitsSubtitle", content.benefitsSubtitle);
-
-  const benefitsList = document.getElementById("benefitsList");
-  benefitsList.replaceChildren();
-
-  (content.benefits || []).forEach(benefit => {
-    const card = document.createElement("article");
-    card.className = "benefit";
-
-    const heading = document.createElement("h3");
-    heading.textContent = benefit.title || "";
-
-    const description = document.createElement("p");
-    description.textContent = benefit.description || "";
-
-    card.append(heading, description);
-    benefitsList.appendChild(card);
-  });
-
-  setText("contactTag", content.contactTag);
-  setText("contactHeading", content.contactHeading);
-  setText("contactDescription", content.contactDescription);
-  setText("contactButton", content.contactButton);
-
-  document.getElementById("contactButton").href =
-    safeLink(content.contactLink);
-
-  setText("footerBrand", content.footerBrand);
-  setText("footerText", content.footerText);
-  setText("footerCopyright", content.footerCopyright);
-
-  document.querySelectorAll(".primary-btn").forEach(button => {
-    button.style.fontSize = Number(content.buttonSize || 14) + "px";
-  });
+function renderAdminTab(tab){const host=$('admEditor');let html='';const field=(label,key,val,kind='text',wide=false)=>`<label class="adm-field" ${wide?'style="grid-column:1/-1"':''}><span>${label}</span>${kind==='textarea'?`<textarea data-path="${key}">${esc(val)}</textarea>`:`<input data-path="${key}" type="${kind}" value="${esc(val)}">`}</label>`;
+ const section=(title,help,body)=>`<h2>${title}</h2><p class="adm-help">${help}</p>${body}`;
+ if(tab==='general'){html=section('Brand & Theme','Change your brand identity, website colours, typography and navigation without changing the layout.',`<div class="adm-grid">${field('Brand name','brand',genzContent.brand)}${field('Body font','fonts.body',genzContent.fonts.body)}${field('Display font','fonts.display',genzContent.fonts.display)}${Object.entries(genzContent.colors).map(([k,v])=>field(k+' colour','colors.'+k,v,'color')).join('')}${field('Body font size (px)','sizes.body',genzContent.sizes.body,'number')}${field('Hero title max size (px)','sizes.hero',genzContent.sizes.hero,'number')}${field('Section heading size (px)','sizes.section',genzContent.sizes.section,'number')}</div>`)}
+ if(tab==='hero'){html=section('Hero Section','Edit the existing hero copy, selected product content and main perfume image.',`<div class="adm-grid">${field('Eyebrow','heroEyebrow',genzContent.heroEyebrow)}${field('Hero description','heroDesc',genzContent.heroDesc,'textarea',true)}${field('Hero button text','heroButton',genzContent.heroButton)}${field('Featured bottle image URL','products.'+current+'.image',genzContent.products[current].image,'text',true)}</div><label class="adm-field">Upload featured bottle image<input id="admHeroFile" type="file" accept="image/*"></label><button class="adm-btn" id="admHeroUpload">Upload image</button>`)}
+ if(tab==='products'){html=section('Product Manager','Edit all four products. Product selector and collection cards use these saved details.',Object.entries(genzContent.products).map(([key,p])=>`<div class="adm-product"><h3>${p.name} <small style="color:#bdaeb3">(${key})</small></h3><div class="adm-grid">${field('Product name',`products.${key}.name`,p.name)}${field('Price',`products.${key}.price`,p.price)}${field('Size',`products.${key}.size`,p.size)}${field('Product type',`products.${key}.type`,p.type)}${field('Mood / notes',`products.${key}.mood`,p.mood)}${field('Image URL',`products.${key}.image`,p.image)}${field('Description',`products.${key}.desc`,p.desc,'textarea',true)}${field('Hero title (HTML allowed for line breaks and emphasis)',`products.${key}.title`,p.title,'textarea',true)}</div><label class="adm-field">Upload ${esc(p.name)} image<input type="file" accept="image/*" data-upload-product="${key}"></label><button class="adm-btn alt" data-upload-btn="${key}">Upload product image</button></div>`).join(''))}
+ if(tab==='story'){html=section('About Section','Edit the original two-column story section and its image.',`<div class="adm-grid">${field('Eyebrow','storyEyebrow',genzContent.storyEyebrow)}${field('Heading (HTML allowed)','storyTitle',genzContent.storyTitle,'textarea',true)}${field('Paragraph 1','storyP1',genzContent.storyP1,'textarea',true)}${field('Paragraph 2','storyP2',genzContent.storyP2,'textarea',true)}${field('Button text','storyButton',genzContent.storyButton)}${field('Story image URL','storyImage',genzContent.storyImage,'text',true)}</div><label class="adm-field">Upload story image<input id="admStoryFile" type="file" accept="image/*"></label><button class="adm-btn" id="admStoryUpload">Upload story image</button>`)}
+ if(tab==='benefits'){html=section('Benefits','Edit the three existing benefit blocks.',genzContent.benefits.map((b,i)=>`<div class="adm-product"><h3>Benefit ${i+1}</h3><div class="adm-grid">${field('Icon','benefits.'+i+'.icon',b.icon)}${field('Title','benefits.'+i+'.title',b.title)}${field('Description','benefits.'+i+'.desc',b.desc,'textarea',true)}</div></div>`).join(''))}
+ if(tab==='contact'){html=section('Contact / Subscribe','Edit the existing newsletter section copy and button.',`<div class="adm-grid">${field('Eyebrow','contactEyebrow',genzContent.contactEyebrow)}${field('Heading','contactTitle',genzContent.contactTitle)}${field('Description','contactDesc',genzContent.contactDesc,'textarea',true)}${field('Button text','contactButton',genzContent.contactButton)}</div>`)}
+ if(tab==='footer'){html=section('Footer','Edit the footer tagline, link group headings, links and copyright.',`<div class="adm-grid">${field('Footer tagline','footerTagline',genzContent.footerTagline)}${field('Copyright','copyright',genzContent.copyright)}${field('Legal text','legal',genzContent.legal)}</div>`+genzContent.footerGroups.map((g,i)=>`<div class="adm-product"><h3>Footer group ${i+1}</h3><div class="adm-grid">${field('Heading',`footerGroups.${i}.heading`,g.heading)}${g.links.map((v,j)=>field('Link '+(j+1),`footerGroups.${i}.links.${j}`,v)).join('')}</div></div>`).join(''))}
+ if(tab==='publish'){html=section('Save & Publish','Changes preview immediately in the current page. Save them to Supabase to publish across visitors.',`<p class="adm-help">Use the button below after editing. The public website reads the same saved JSON content from the site_content table.</p><button class="adm-btn" id="admSave">Save & Publish</button><button class="adm-btn alt" id="admReset">Reset editor to original defaults</button>`)}
+ host.innerHTML=html;host.querySelectorAll('[data-path]').forEach(input=>input.addEventListener('input',()=>{setPath(genzContent,input.dataset.path,input.type==='number'?Number(input.value):input.value);applyGenzContent()}));
+ $('admSave')?.addEventListener('click',saveGenzContent);$('admReset')?.addEventListener('click',()=>{genzContent=structuredClone(genzDefaults);applyGenzContent();renderAdminTab('general');$('admStatus').textContent='Defaults loaded locally. Press Save & Publish to save them.'});
+ $('admHeroUpload')?.addEventListener('click',()=>uploadAndSet($('admHeroFile')?.files[0],`products.${current}.image`));$('admStoryUpload')?.addEventListener('click',()=>uploadAndSet($('admStoryFile')?.files[0],'storyImage'));
+ host.querySelectorAll('[data-upload-btn]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.uploadBtn;uploadAndSet(host.querySelector(`[data-upload-product="${key}"]`)?.files[0],`products.${key}.image`)}));
 }
-
-function safeLink(value) {
-  const link = String(value || "#").trim();
-
-  if (
-    link.startsWith("https://") ||
-    link.startsWith("http://") ||
-    link.startsWith("mailto:") ||
-    link.startsWith("tel:") ||
-    link.startsWith("#")
-  ) return link;
-
-  return "#";
-}
-
-/* =========================================
-   4. SUPABASE CONTENT LOAD/SAVE
-   ========================================= */
-
-async function loadContent() {
-  if (!CONFIG_READY) {
-    renderWebsite();
-    return;
-  }
-
-  try {
-    const { data, error } = await db
-      .from("site_content")
-      .select("content")
-      .eq("id", "main")
-      .single();
-
-    if (error) throw error;
-
-    if (data && data.content) {
-      content = {
-        ...structuredClone(defaultContent),
-        ...data.content
-      };
-    }
-  } catch (error) {
-    console.error("Content loading error:", error);
-  }
-
-  renderWebsite();
-}
-
-async function saveContent() {
-  if (!CONFIG_READY) {
-    throw new Error("Please add your Supabase Project URL and Publishable Key.");
-  }
-
-  const { error } = await db
-    .from("site_content")
-    .update({
-      content,
-      updated_at: new Date().toISOString()
-    })
-    .eq("id", "main");
-
-  if (error) throw error;
-}
-
-/* =========================================
-   5. ADMIN ACCESS
-   ========================================= */
-
-const isAdminPage = new URLSearchParams(location.search).has("admin");
-
-if (isAdminPage) {
-  document.getElementById("publicSite").style.display = "none";
-  document.getElementById("adminApp").style.display = "block";
-}
-
-async function checkAdmin() {
-  const { data: userResult, error: userError } =
-    await db.auth.getUser();
-
-  if (userError || !userResult.user) return false;
-
-  const { data, error } = await db
-    .from("site_admins")
-    .select("user_id")
-    .eq("user_id", userResult.user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  return !!data;
-}
-
-async function showDashboard() {
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("adminDashboard").style.display = "block";
-  document.getElementById("logoutBtn").style.display = "inline-block";
-
-  fillAdminFields();
-  renderProductEditor();
-  renderBenefitEditor();
-}
-
-/* =========================================
-   6. ADMIN LOGIN
-   ========================================= */
-
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const status = document.getElementById("loginStatus");
-
-  if (!CONFIG_READY) {
-    status.textContent = "Please configure Supabase first.";
-    return;
-  }
-
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-
-  if (!email || !password) {
-    status.textContent = "Enter your email and password.";
-    return;
-  }
-
-  status.textContent = "Logging in...";
-
-  try {
-    const { error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    const authorised = await checkAdmin();
-
-    if (!authorised) {
-      await db.auth.signOut();
-      throw new Error("This account is not authorised as a website admin.");
-    }
-
-    await showDashboard();
-  } catch (error) {
-    status.textContent = error.message;
-  }
-});
-
-/* =========================================
-   7. ADMIN FORM FIELDS
-   ========================================= */
-
-function fillAdminFields() {
-  document.querySelectorAll("[data-field]").forEach(input => {
-    const key = input.dataset.field;
-    if (content[key] !== undefined) {
-      input.value = content[key];
-    }
-  });
-}
-
-function readAdminFields() {
-  document.querySelectorAll("[data-field]").forEach(input => {
-    const key = input.dataset.field;
-
-    if (input.type === "number") {
-      content[key] = Number(input.value);
-    } else {
-      content[key] = input.value;
-    }
-  });
-}
-
-document.querySelectorAll("[data-field]").forEach(input => {
-  input.addEventListener("input", () => {
-    const key = input.dataset.field;
-    content[key] = input.type === "number"
-      ? Number(input.value)
-      : input.value;
-
-    renderWebsite();
-  });
-});
-
-/* =========================================
-   8. PRODUCT EDITOR
-   ========================================= */
-
-function renderProductEditor() {
-  const container = document.getElementById("productEditor");
-  container.replaceChildren();
-
-  content.products.forEach((product, index) => {
-    const box = document.createElement("div");
-    box.className = "product-admin";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Product " + (index + 1);
-    box.appendChild(heading);
-
-    const fields = [
-      ["Product Name", "name", "text"],
-      ["Price", "price", "text"],
-      ["Size", "size", "text"],
-      ["Description", "description", "textarea"],
-      ["Image URL", "image", "text"]
-    ];
-
-    fields.forEach(([label, key, type]) => {
-      const wrapper = document.createElement("div");
-      wrapper.className = "admin-field";
-
-      const lab = document.createElement("label");
-      lab.textContent = label;
-
-      const input = type === "textarea"
-        ? document.createElement("textarea")
-        : document.createElement("input");
-
-      if (type !== "textarea") input.type = type;
-
-      input.value = product[key] || "";
-
-      input.addEventListener("input", () => {
-        content.products[index][key] = input.value;
-        renderWebsite();
-      });
-
-      wrapper.append(lab, input);
-      box.appendChild(wrapper);
-    });
-
-    const uploadLabel = document.createElement("label");
-    uploadLabel.className = "admin-note";
-    uploadLabel.textContent = "Upload product image: ";
-
-    const upload = document.createElement("input");
-    upload.type = "file";
-    upload.accept = "image/*";
-
-    const uploadButton = document.createElement("button");
-    uploadButton.className = "admin-button secondary";
-    uploadButton.textContent = "Upload Image";
-
-    uploadButton.addEventListener("click", async () => {
-      try {
-        const file = upload.files[0];
-        if (!file) throw new Error("Choose an image first.");
-
-        const url = await uploadImage(file);
-        content.products[index].image = url;
-
-        renderProductEditor();
-        renderWebsite();
-        alert("Product image uploaded.");
-      } catch (error) {
-        alert(error.message);
-      }
-    });
-
-    const removeButton = document.createElement("button");
-    removeButton.className = "admin-button secondary";
-    removeButton.textContent = "Remove Product";
-
-    removeButton.addEventListener("click", () => {
-      content.products.splice(index, 1);
-      renderProductEditor();
-      renderWebsite();
-    });
-
-    box.append(
-      uploadLabel,
-      upload,
-      uploadButton,
-      document.createElement("br"),
-      removeButton
-    );
-
-    container.appendChild(box);
-  });
-}
-
-document.getElementById("addProductBtn").addEventListener("click", () => {
-  content.products.push({
-    name: "New Perfume",
-    price: "₹999",
-    size: "50 ML",
-    description: "Add product description.",
-    image: ""
-  });
-
-  renderProductEditor();
-  renderWebsite();
-});
-
-/* =========================================
-   9. BENEFITS EDITOR
-   ========================================= */
-
-function renderBenefitEditor() {
-  const container = document.getElementById("benefitEditor");
-  container.replaceChildren();
-
-  content.benefits.forEach((benefit, index) => {
-    const box = document.createElement("div");
-    box.className = "product-admin";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Benefit " + (index + 1);
-
-    const title = document.createElement("input");
-    title.value = benefit.title || "";
-    title.placeholder = "Benefit title";
-
-    const description = document.createElement("textarea");
-    description.value = benefit.description || "";
-    description.placeholder = "Benefit description";
-
-    title.addEventListener("input", () => {
-      content.benefits[index].title = title.value;
-      renderWebsite();
-    });
-
-    description.addEventListener("input", () => {
-      content.benefits[index].description = description.value;
-      renderWebsite();
-    });
-
-    const remove = document.createElement("button");
-    remove.className = "admin-button secondary";
-    remove.textContent = "Remove";
-
-    remove.addEventListener("click", () => {
-      content.benefits.splice(index, 1);
-      renderBenefitEditor();
-      renderWebsite();
-    });
-
-    box.append(heading, title, description, remove);
-    container.appendChild(box);
-  });
-}
-
-document.getElementById("addBenefitBtn").addEventListener("click", () => {
-  content.benefits.push({
-    title: "New Benefit",
-    description: "Write your benefit description."
-  });
-
-  renderBenefitEditor();
-  renderWebsite();
-});
-
-/* =========================================
-   10. IMAGE UPLOAD
-   ========================================= */
-
-async function uploadImage(file) {
-  if (!CONFIG_READY) throw new Error("Supabase is not configured.");
-
-  if (!file.type.startsWith("image/")) {
-    throw new Error("Please select an image file.");
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Image must be smaller than 5 MB.");
-  }
-
-  const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g, "");
-  const path = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
-  const { error } = await db.storage
-    .from("genz-assets")
-    .upload(path, file, {
-      cacheControl: "3600",
-      upsert: false
-    });
-
-  if (error) throw error;
-
-  const { data } = db.storage
-    .from("genz-assets")
-    .getPublicUrl(path);
-
-  return data.publicUrl;
-}
-
-document.getElementById("uploadHeroBtn").addEventListener("click", async () => {
-  try {
-    const file = document.getElementById("heroUpload").files[0];
-    if (!file) throw new Error("Choose a hero image first.");
-
-    const url = await uploadImage(file);
-    content.heroImage = url;
-
-    const input = document.querySelector('[data-field="heroImage"]');
-    input.value = url;
-
-    renderWebsite();
-    alert("Hero image uploaded.");
-  } catch (error) {
-    alert(error.message);
-  }
-});
-
-/* =========================================
-   11. SAVE AND PREVIEW
-   ========================================= */
-
-document.getElementById("saveBtn").addEventListener("click", async () => {
-  const status = document.getElementById("saveStatus");
-  const button = document.getElementById("saveBtn");
-
-  try {
-    readAdminFields();
-    renderWebsite();
-
-    button.disabled = true;
-    status.textContent = "Saving changes...";
-
-    await saveContent();
-
-    status.textContent = "Changes saved successfully.";
-  } catch (error) {
-    status.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
-
-document.getElementById("previewBtn").addEventListener("click", () => {
-  readAdminFields();
-  renderWebsite();
-  window.open(location.pathname, "_blank");
-});
-
-/* =========================================
-   12. LOGOUT
-   ========================================= */
-
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  if (db) await db.auth.signOut();
-  location.href = location.pathname;
-});
-
-/* =========================================
-   13. START WEBSITE
-   ========================================= */
-
-(async function start() {
-  await loadContent();
-
-  if (!isAdminPage || !CONFIG_READY) return;
-
-  try {
-    const { data } = await db.auth.getSession();
-
-    if (data.session) {
-      const authorised = await checkAdmin();
-
-      if (authorised) {
-        await showDashboard();
-      } else {
-        await db.auth.signOut();
-      }
-    }
-  } catch (error) {
-    document.getElementById("loginStatus").textContent = error.message;
-  }
-})();
+function setPath(obj,path,value){const bits=path.split('.');let x=obj;for(let i=0;i<bits.length-1;i++)x=x[Array.isArray(x)?Number(bits[i]):bits[i]];x[Array.isArray(x)?Number(bits.at(-1)):bits.at(-1)]=value}
+async function uploadAndSet(file,path){if(!file){$('admStatus').textContent='Choose an image first.';return}try{if(file.size>5*1024*1024)throw Error('Image must be 5 MB or smaller.');const ext=(file.name.split('.').pop()||'png').replace(/[^a-z0-9]/gi,'');const name=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error}=await genzDb.storage.from('genz-assets').upload(name,file,{upsert:false,contentType:file.type});if(error)throw error;const {data}=genzDb.storage.from('genz-assets').getPublicUrl(name);setPath(genzContent,path,data.publicUrl);applyGenzContent();$('admStatus').textContent='Image uploaded. Remember to Save & Publish.';renderAdminTab(path.startsWith('story')?'story':path.startsWith('products')?'products':'hero')}catch(e){$('admStatus').textContent='Upload error: '+e.message}}
+async function saveGenzContent(){try{$('admStatus').textContent='Saving…';const {error}=await genzDb.from('site_content').update({content:genzContent,updated_at:new Date().toISOString()}).eq('id','main');if(error)throw error;$('admStatus').textContent='Saved and published successfully.'}catch(e){$('admStatus').textContent='Save error: '+e.message}}
+async function loadGenzContent(){try{const {data,error}=await genzDb.from('site_content').select('content').eq('id','main').single();if(error)throw error;if(data?.content)genzContent=mergeDeep(genzDefaults,data.content)}catch(e){console.warn('Using built-in website content:',e.message)}applyGenzContent()}
+async function adminLogin(){const status=$('admLoginStatus');try{if(!genzDb)throw Error('Supabase client did not load. Check internet connection.');status.textContent='Signing in…';const {error}=await genzDb.auth.signInWithPassword({email:$('admEmail').value.trim(),password:$('admPassword').value});if(error)throw error;const {data:userData}=await genzDb.auth.getUser();const {data:admin,error:adminError}=await genzDb.from('site_admins').select('user_id').eq('user_id',userData.user.id).maybeSingle();if(adminError)throw adminError;if(!admin){await genzDb.auth.signOut();throw Error('This account is not listed in site_admins.')} $('admLogin').classList.add('adm-hidden');$('admWorkspace').classList.remove('adm-hidden');renderAdminTab('general')}catch(e){status.textContent=e.message}}
+if(GENZ_ADMIN_MODE){document.querySelector('.page').style.display='none';$('toast').style.display='none';$('genzAdmin').style.display='block';$('admLoginBtn').addEventListener('click',adminLogin);$('admTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('admTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAdminTab(b.dataset.tab)});$('admViewSite').onclick=()=>location.href=location.pathname;$('admLogout').onclick=async()=>{await genzDb?.auth.signOut();location.href=location.pathname};(async()=>{await loadGenzContent();const {data}=await genzDb.auth.getSession();if(data.session){const {data:u}=await genzDb.auth.getUser();const {data:a}=await genzDb.from('site_admins').select('user_id').eq('user_id',u.user.id).maybeSingle();if(a){$('admLogin').classList.add('adm-hidden');$('admWorkspace').classList.remove('adm-hidden');renderAdminTab('general')}}})();}
+else{loadGenzContent()}
 </script>
 
 </body>

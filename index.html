@@ -1,722 +1,143 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#180307">
-<title>Gen-Z Perfumes | Own Your Scent</title>
-
-<style>
-:root{
- --red:#f21c32;
- --red2:#a90820;
- --ink:#100407;
- --wine:#350812;
- --cream:#fff5f3;
- --muted:#cdb9bd;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:#1b0509;
- color:var(--cream);
- font-family:Arial,Helvetica,sans-serif;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.page{
- max-width:1500px;
- margin:auto;
- overflow:hidden;
- background:radial-gradient(ellipse at 75% 17%,#6b0c1c66,transparent 35%),linear-gradient(130deg,#100407,#300811 56%,#170408);
-}
-header{
- min-height:76px;
- padding:0 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#100407eF;
- border-bottom:1px solid #ffffff14;
- position:sticky;
- top:0;
- z-index:20;
-}
-.logo{font-size:30px;font-weight:800;letter-spacing:-1.5px}
-.logo span{color:var(--red)}
-nav{display:flex;gap:clamp(18px,4vw,55px)}
-nav a{font-size:14px;padding:15px 3px;position:relative}
-nav a:hover{color:#ff6475}
-.actions{display:flex;gap:10px}
-.icon{
- width:39px;height:39px;
- border:1px solid #bdaeb0;
- border-radius:50%;
- color:white;background:transparent;
- font-size:18px;
-}
-.icon:hover{background:#8e1027;border-color:#ff5366}
-.menu-btn{display:none}
-.hero{
- min-height:620px;
- display:grid;
- grid-template-columns:.9fr 1.2fr .72fr;
- gap:15px;
- align-items:center;
- padding:48px 5.5% 115px;
- position:relative;
- background:radial-gradient(ellipse at 58% 55%,#9c102b52,transparent 42%),linear-gradient(110deg,#160509,#450b16 58%,#1c0509);
-}
-.hero-copy{z-index:2}
-.eyebrow{
- font-size:11px;
- letter-spacing:.37em;
- color:#e6c8cc;
- text-transform:uppercase;
- margin-bottom:22px;
-}
-.hero h1{
- font:500 clamp(50px,6vw,84px)/.94 Georgia,serif;
- letter-spacing:-.045em;
- text-transform:uppercase;
- margin:0;
-}
-.hero h1 em{color:#ff3147;font-style:italic}
-.swoosh{
- height:3px;width:83%;margin:24px 0;
- background:linear-gradient(90deg,#ff1b36,transparent);
-}
-.hero-copy p{
- font-size:14px;line-height:1.7;
- color:#e3d1d4;max-width:370px;
-}
-.cta{
- margin-top:22px;
- border:1px solid #ff4658;
- border-radius:30px;
- padding:13px 23px;
- color:white;
- background:linear-gradient(110deg,#fa1c35,#a7061d);
- box-shadow:0 7px 24px #f10d2c35;
-}
-.cta:hover,.buy:hover{filter:brightness(1.2);transform:translateY(-2px)}
-.visual{
- height:470px;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.visual:before{
- content:"";
- position:absolute;
- width:360px;height:360px;
- border-radius:50%;
- background:#f0163a;
- filter:blur(100px);
- opacity:.24;
-}
-.visual:after{
- content:"";
- position:absolute;
- bottom:12px;
- width:95%;height:26px;
- background:radial-gradient(ellipse,#ff5366aa,transparent 70%);
- filter:blur(12px);
-}
-.bottle-img{
- position:relative;z-index:1;
- width:min(100%,390px);
- height:440px;
- object-fit:contain;
- filter:drop-shadow(0 28px 20px #000a);
- transition:opacity .2s,transform .3s;
-}
-.bottle-img.changing{opacity:.15;transform:translateY(8px) scale(.97)}
-.details{
- border-left:1px solid #ffffff55;
- padding:12px 0 12px 26px;
- z-index:2;
-}
-.details .name{font-size:23px;margin-bottom:5px}
-.details .type{font-size:13px;color:#d4c1c5}
-.rating{color:#ffd02b;letter-spacing:2px;margin:16px 0 7px}
-.rating span{color:#d7c4c7;font-size:12px;letter-spacing:0}
-.price{font-size:35px;font-weight:700;margin:10px 0 18px}
-.spec{font-size:13px;color:#e1d0d2;margin:13px 0}
-.buy{
- width:100%;margin-top:15px;
- border:1px solid #ff6573;
- border-radius:10px;
- padding:15px 10px;
- color:white;
- background:linear-gradient(110deg,#ff253d,#b90820);
- transition:.2s;
-}
-.selector{
- position:absolute;
- left:27%;right:20%;bottom:27px;
- min-height:78px;
- border:1px solid #c12b40;
- border-radius:60px;
- background:#160408e8;
- display:flex;
- align-items:center;
- justify-content:space-evenly;
- gap:7px;
- padding:10px;
- z-index:3;
-}
-.selector button{
- min-width:100px;
- padding:10px 15px;
- border:1px solid #79303b;
- border-radius:9px;
- color:white;
- background:#280810;
-}
-.selector button.active{
- background:#ed1731;
- border-color:#ff6b79;
- box-shadow:0 0 18px #f21c32;
-}
-.collection{padding:68px 5.5%;background:#100508}
-.section-heading{text-align:center;margin-bottom:34px}
-.section-heading small{font-size:10px;letter-spacing:.38em;color:#f17a88}
-.section-heading h2{font:500 clamp(30px,4vw,47px) Georgia,serif;margin:12px 0}
-.section-heading p{font-size:13px;color:var(--muted)}
-.search-wrap{max-width:420px;margin:0 auto 28px}
-.search-wrap input{
- width:100%;
- padding:14px 18px;
- border:1px solid #71303c;
- border-radius:30px;
- background:#1d080d;
- color:white;
- outline:none;
-}
-.search-wrap input:focus{border-color:#ff4055}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product-card{
- display:flex;
- flex-direction:column;
- border:1px solid #61202e;
- border-radius:13px;
- overflow:hidden;
- background:linear-gradient(135deg,#330a13,#100508);
- transition:.25s;
-}
-.product-card:hover{transform:translateY(-5px);border-color:#fa3b50}
-.product-art{
- height:230px;
- display:grid;
- place-items:center;
- background:radial-gradient(circle,var(--glow),transparent 68%);
-}
-.product-art img{
- width:100%;height:215px;
- object-fit:contain;
- filter:drop-shadow(0 17px 12px #0009);
-}
-.product-info{padding:18px}
-.product-info h3{font:italic 23px Georgia,serif;margin:0 0 8px}
-.product-info p{font-size:12px;color:#cdbbc0}
-.product-info strong{display:block;margin:17px 0}
-.small{
- border:1px solid #e63b50;
- background:transparent;color:white;
- border-radius:7px;padding:9px 15px;
-}
-.small:hover{background:#e51b35}
-.story{
- padding:75px 7%;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
- background:radial-gradient(ellipse at 15% 50%,#6c0c20,transparent 48%),#190609;
-}
-.story-art{
- height:320px;
- border:1px solid #722839;
- border-radius:15px;
- background:radial-gradient(circle at 50% 42%,#7b1025,#21070d 68%);
- display:grid;place-items:center;
-}
-.story-art img{
- height:280px;width:80%;
- object-fit:contain;
- filter:drop-shadow(0 18px 14px #0009);
-}
-.story h2{font:500 clamp(35px,4vw,54px)/1.08 Georgia,serif;margin:12px 0}
-.story p{font-size:14px;line-height:1.8;color:#d2bec2}
-.benefits{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
- padding:34px 7%;
- text-align:center;
- background:#0d0507;
- border-top:1px solid #51202a;
- border-bottom:1px solid #51202a;
-}
-.benefits i{font-style:normal;font-size:28px;color:#ff596d}
-.benefits b{display:block;font-size:12px;letter-spacing:.13em;margin:9px}
-.benefits p{font-size:12px;color:#bdaeb0}
-.contact{
- padding:50px 7%;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:25px;
- align-items:center;
- background:linear-gradient(100deg,#430913,#190609);
-}
-.contact h2{font:500 35px Georgia,serif;margin:9px 0}
-.contact p{font-size:13px;color:#cdbdc0}
-.form{display:flex;gap:9px}
-.form input{
- flex:1;min-width:0;
- background:#160609;
- border:1px solid #8e3a47;
- color:white;padding:15px;border-radius:6px;
-}
-.form button{
- border:0;border-radius:6px;
- padding:0 18px;color:white;background:#ed1b2d;
-}
-footer{padding:42px 6% 22px;background:#090406}
-.foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:20px}
-.foot h4{font-size:11px;letter-spacing:.2em;color:#ff6875}
-.foot a{display:block;color:#bdaeb0;font-size:12px;margin:12px 0}
-.foot a:hover{color:white}
-.copyright{
- border-top:1px solid #382027;
- padding-top:18px;margin-top:27px;
- color:#98898d;font-size:11px;
- display:flex;justify-content:space-between;
-}
-.toast{
- position:fixed;right:22px;bottom:22px;
- background:#f11a2d;color:white;
- padding:14px 20px;border-radius:8px;
- opacity:0;transform:translateY(12px);
- transition:.25s;z-index:50;
- pointer-events:none;
-}
-.toast.show{opacity:1;transform:translateY(0)}
-.empty-message{
- display:none;text-align:center;
- color:#d9b9bf;padding:30px;
- grid-column:1/-1;
-}
-@media(max-width:1050px){
- .hero{grid-template-columns:.9fr 1fr;padding-bottom:120px}
- .details{
-  grid-column:1/-1;
-  display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;border-left:0;
-  border-top:1px solid #ffffff40;
-  padding:18px 0 0;margin-top:-5px;
- }
- .buy{grid-column:2;grid-row:1/5}
- .selector{left:12%;right:12%}
- .grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
- header{min-height:66px;padding:0 15px}
- .logo{font-size:25px}
- header nav{
-  display:none;
-  position:absolute;
-  top:66px;left:0;right:0;
-  background:#160408;
-  padding:18px;
-  flex-direction:column;
-  gap:5px;
-  border-bottom:1px solid #64202d;
- }
- header nav.open{display:flex}
- header nav a{padding:12px}
- .menu-btn{display:block}
- .actions{gap:6px}
- .icon{width:34px;height:34px}
- .hero{
-  display:flex;flex-direction:column;
-  align-items:stretch;
-  padding:38px 20px 135px;gap:0;
- }
- .hero h1{font-size:55px}
- .visual{height:350px}
- .bottle-img{height:335px}
- .details{display:block;margin:0}
- .buy{width:100%}
- .selector{
-  left:3%;right:3%;bottom:20px;
-  height:auto;min-height:70px;
-  border-radius:18px;gap:5px;
- }
- .selector button{min-width:0;flex:1;padding:9px 4px;font-size:10px}
- .grid{grid-template-columns:1fr}
- .product-card{display:grid;grid-template-columns:1fr 1fr}
- .product-art{height:190px}
- .product-art img{height:180px}
- .story{grid-template-columns:1fr;gap:25px;padding:48px 22px}
- .story-art{height:255px}
- .story-art img{height:225px}
- .benefits{grid-template-columns:1fr}
- .contact{grid-template-columns:1fr;padding:42px 22px}
- .form{flex-direction:column}
- .form button{padding:14px}
- .foot{grid-template-columns:1fr 1fr}
- .copyright{display:block;line-height:2}
-}
-</style>
-</head>
-
-<body>
-<div class="page">
-
-<header>
- <a class="logo" href="#home">Gen-Z<span>.</span></a>
-
- <nav id="mainNav">
-  <a href="#home">Home</a>
-  <a href="#story">About</a>
-  <a href="#collection">Shop</a>
-  <a href="#collection">Products</a>
-  <a href="#contact">Contact</a>
- </nav>
-
- <div class="actions">
-  <button class="icon" aria-label="Search" onclick="focusSearch()">⌕</button>
-  <button class="icon" aria-label="Account" onclick="notify('Account feature is not connected yet')">♙</button>
-  <button class="icon" aria-label="Cart" onclick="showCart()">♧<span id="cartCount">0</span></button>
-  <button class="icon menu-btn" aria-label="Menu" onclick="toggleMenu()">☰</button>
- </div>
-</header>
-
-<main id="home">
-
-<section class="hero">
-
- <div class="hero-copy">
-  <div class="eyebrow">Premium fragrances</div>
-  <h1 id="heroTitle">The<br><em>Night</em><br>Treasure</h1>
-  <div class="swoosh"></div>
-  <p id="heroDesc">The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.</p>
-  <button class="cta" onclick="goToCollection()">Explore Collection →</button>
- </div>
-
- <div class="visual">
-  <img class="bottle-img" id="heroBottle" src="daisy.png" alt="Daisy Gen-Z perfume bottle">
- </div>
-
- <div class="details">
-  <div class="name" id="detailName">Daisy</div>
-  <div class="type">Eau de Parfum</div>
-  <div class="rating">★★★★★ <span>(4.9/5)</span></div>
-  <div class="price" id="detailPrice">$100.45</div>
-  <div class="spec" id="detailSize">♧ 30 ml</div>
-  <div class="spec">◷ Long Lasting</div>
-  <div class="spec" id="detailMood">✧ Floral · Fresh · Elegant</div>
-  <button class="buy" onclick="addCart()">♧ Add to Cart +</button>
- </div>
-
- <div class="selector">
-  <button class="active" data-key="daisy" onclick="selectProduct('daisy')">DAISY</button>
-  <button data-key="guerlain" onclick="selectProduct('guerlain')">GUERLAIN</button>
-  <button data-key="shalimar" onclick="selectProduct('shalimar')">SHALIMAR</button>
-  <button data-key="noir" onclick="selectProduct('noir')">NOIR</button>
- </div>
-
-</section>
-
-<section class="collection" id="collection">
- <div class="section-heading">
-  <small>OUR COLLECTION</small>
-  <h2>Signature Fragrances</h2>
-  <p>A curated range of premium fragrances for every mood.</p>
- </div>
-
- <div class="search-wrap">
-  <input id="productSearch" type="search" placeholder="Search your fragrance..." oninput="filterProducts()">
- </div>
-
- <div class="grid" id="productGrid">
-
-  <article class="product-card" data-search="daisy floral fresh elegant">
-   <div class="product-art" style="--glow:#7d1027">
-    <img src="daisy.png" alt="Daisy perfume bottle">
-   </div>
-   <div class="product-info">
-    <h3>Daisy</h3>
-    <p>Eau de Parfum · 30 ml</p>
-    <strong>$100.45</strong>
-    <button class="small" onclick="viewProduct('daisy')">VIEW ↗</button>
-   </div>
-  </article>
-
-  <article class="product-card" data-search="guerlain warm floral refined">
-   <div class="product-art" style="--glow:#8a3449">
-    <img src="guerlain.png" alt="Guerlain perfume bottle">
-   </div>
-   <div class="product-info">
-    <h3>Guerlain</h3>
-    <p>Eau de Parfum · 30 ml</p>
-    <strong>$120.00</strong>
-    <button class="small" onclick="viewProduct('guerlain')">VIEW ↗</button>
-   </div>
-  </article>
-
-  <article class="product-card" data-search="shalimar amber spiced elegant">
-   <div class="product-art" style="--glow:#80501c">
-    <img src="shalimar.png" alt="Shalimar perfume bottle">
-   </div>
-   <div class="product-info">
-    <h3>Shalimar</h3>
-    <p>Eau de Parfum · 30 ml</p>
-    <strong>$135.00</strong>
-    <button class="small" onclick="viewProduct('shalimar')">VIEW ↗</button>
-   </div>
-  </article>
-
-  <article class="product-card" data-search="noir woody deep mysterious">
-   <div class="product-art" style="--glow:#303044">
-    <img src="noir.png" alt="Noir perfume bottle">
-   </div>
-   <div class="product-info">
-    <h3>Noir</h3>
-    <p>Eau de Parfum · 50 ml</p>
-    <strong>$140.00</strong>
-    <button class="small" onclick="viewProduct('noir')">VIEW ↗</button>
-   </div>
-  </article>
-
-  <div class="empty-message" id="emptyMessage">No fragrance found.</div>
-
- </div>
-</section>
-
-<section class="story" id="story">
- <div class="story-art">
-  <img src="noir.png" alt="Noir Gen-Z perfume bottle">
- </div>
- <div>
-  <div class="eyebrow">About Gen-Z</div>
-  <h2>Not just a scent.<br><span style="color:#ff4050">Your identity.</span></h2>
-  <p>Gen-Z is for people who express themselves without holding back. Fresh, bold, playful or mysterious — your scent should move with you.</p>
-  <p>Discover a fragrance that feels like you and make every moment your own.</p>
-  <button class="cta" onclick="goToCollection()">DISCOVER THE COLLECTION ↗</button>
- </div>
-</section>
-
-<section class="benefits">
- <div><i>✧</i><b>MEMORABLE SCENTS</b><p>Fragrances with a personality of their own.</p></div>
- <div><i>◇</i><b>MADE FOR EVERY MOOD</b><p>Find a scent for every side of you.</p></div>
- <div><i>∞</i><b>YOUR SIGNATURE</b><p>Make every entrance unforgettable.</p></div>
-</section>
-
-<section class="contact" id="contact">
- <div>
-  <div class="eyebrow">Stay connected</div>
-  <h2>Get the Gen-Z drop.</h2>
-  <p>New launches and fragrance updates, delivered occasionally.</p>
- </div>
- <form class="form" id="subscribeForm">
-  <input type="email" id="emailInput" placeholder="Your email address" required>
-  <button type="submit">SUBSCRIBE ↗</button>
- </form>
-</section>
-
-</main>
-
-<footer>
- <div class="foot">
-  <div>
-   <div class="logo">Gen-Z<span>.</span></div>
-   <p style="font-size:12px;color:#a9979a">Find your scent. Own your moment.</p>
-  </div>
-  <div>
-   <h4>DISCOVER</h4>
-   <a href="#collection">Shop fragrances</a>
-   <a href="#home">Featured scent</a>
-   <a href="#story">Our story</a>
-  </div>
-  <div>
-   <h4>SUPPORT</h4>
-   <a href="#contact">Contact</a>
-   <a href="#contact">FAQs</a>
-   <a href="#contact">Delivery</a>
-  </div>
-  <div>
-   <h4>FOLLOW</h4>
-   <a href="#contact">Instagram ↗</a>
-   <a href="#contact">TikTok ↗</a>
-   <a href="#contact">Pinterest ↗</a>
-  </div>
- </div>
- <div class="copyright">
-  <span>© 2026 Gen-Z Fragrances. All rights reserved.</span>
-  <span>Privacy · Terms</span>
- </div>
-</footer>
-
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
-"use strict";
+const GENZ_SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+const GENZ_SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
 
-const products = {
- daisy:{
-  name:"Daisy",
-  title:"The<br><em>Night</em><br>Treasure",
-  price:"$100.45",
-  size:"30 ml",
-  mood:"Floral · Fresh · Elegant",
-  desc:"The Night Treasure Perfume embodies a new facet of love. Long-lasting, elegant and crafted for the modern generation.",
-  image:"daisy.png"
- },
- guerlain:{
-  name:"Guerlain",
-  title:"The<br><em>Golden</em><br>Hour",
-  price:"$120.00",
-  size:"30 ml",
-  mood:"Warm · Floral · Refined",
-  desc:"A warm, expressive fragrance with a soft floral heart and a confident finish.",
-  image:"guerlain.png"
- },
- shalimar:{
-  name:"Shalimar",
-  title:"The<br><em>Amber</em><br>Dream",
-  price:"$135.00",
-  size:"30 ml",
-  mood:"Amber · Spiced · Elegant",
-  desc:"A rich amber fragrance with a distinctive character for unforgettable evenings.",
-  image:"shalimar.png"
- },
- noir:{
-  name:"Noir",
-  title:"The<br><em>Midnight</em><br>Code",
-  price:"$140.00",
-  size:"50 ml",
-  mood:"Woody · Deep · Mysterious",
-  desc:"A deep, modern scent with dark woods and a smooth, lasting trail.",
-  image:"noir.png"
- }
-};
+const genzDB = window.supabase.createClient(
+  GENZ_SUPABASE_URL,
+  GENZ_SUPABASE_KEY
+);
 
-let current = "daisy";
-let cart = 0;
-let toastTimer;
+async function loadGenZSettings(){
 
-function selectProduct(key){
- const product = products[key];
- if(!product) return;
+  const {data,error} = await genzDB
+    .from("site_content")
+    .select("content")
+    .eq("id","main")
+    .single();
 
- current = key;
+  if(error){
+    console.error("Gen-Z settings error:",error.message);
+    return;
+  }
 
- const image = document.getElementById("heroBottle");
- image.classList.add("changing");
+  const config = data.content;
+  if(!config) return;
 
- image.onload = () => image.classList.remove("changing");
- image.onerror = () => {
-  image.classList.remove("changing");
-  notify("Image not found: " + product.image);
- };
+  const theme = config.theme || {};
+  const hero = config.hero || {};
+  const productsData = config.products || {};
 
- image.src = product.image;
- image.alt = product.name + " Gen-Z perfume bottle";
+  // THEME COLORS
+  document.documentElement.style.setProperty(
+    "--red",theme.primary || "#f21c32"
+  );
 
- document.getElementById("heroTitle").innerHTML = product.title;
- document.getElementById("heroDesc").textContent = product.desc;
- document.getElementById("detailName").textContent = product.name;
- document.getElementById("detailPrice").textContent = product.price;
- document.getElementById("detailSize").textContent = "♧ " + product.size;
- document.getElementById("detailMood").textContent = "✧ " + product.mood;
+  document.documentElement.style.setProperty(
+    "--red2",theme.secondary || "#a90820"
+  );
 
- document.querySelectorAll(".selector button").forEach(button=>{
-  button.classList.toggle("active",button.dataset.key === key);
- });
+  document.documentElement.style.setProperty(
+    "--cream",theme.text || "#fff5f3"
+  );
+
+  document.body.style.background =
+    theme.background || "#1b0509";
+
+  // FONTS
+  document.body.style.fontFamily =
+    `"${theme.font || "Arial"}", sans-serif`;
+
+  document.querySelectorAll("h1,h2,h3,.logo").forEach(el=>{
+    el.style.fontFamily =
+      `"${theme.headingFont || "Georgia"}", serif`;
+  });
+
+  document.querySelectorAll("p").forEach(el=>{
+    el.style.fontSize =
+      (Number(theme.bodySize) || 14) + "px";
+  });
+
+  // BRAND
+  if(config.brand?.name){
+    document.querySelectorAll(".logo").forEach(el=>{
+      el.textContent = config.brand.name + ".";
+    });
+  }
+
+  // HERO
+  const eyebrow = document.querySelector(".hero-copy .eyebrow");
+  if(eyebrow && hero.eyebrow){
+    eyebrow.textContent = hero.eyebrow;
+  }
+
+  const heroTitle = document.getElementById("heroTitle");
+  if(heroTitle && hero.title){
+    heroTitle.textContent = hero.title;
+  }
+
+  const heroDesc = document.getElementById("heroDesc");
+  if(heroDesc && hero.description){
+    heroDesc.textContent = hero.description;
+  }
+
+  const heroBottle = document.getElementById("heroBottle");
+  if(heroBottle && hero.image){
+    heroBottle.src = hero.image;
+  }
+
+  // PRODUCTS
+  const keys = ["daisy","guerlain","shalimar","noir"];
+
+  keys.forEach(key=>{
+    const p = productsData[key];
+    if(!p) return;
+
+    // Update existing product JavaScript object
+    if(typeof products !== "undefined" && products[key]){
+      products[key].name = p.name || products[key].name;
+      products[key].price = p.price || products[key].price;
+      products[key].size = p.size || products[key].size;
+      products[key].mood = p.mood || products[key].mood;
+      products[key].desc = p.description || products[key].desc;
+      products[key].image = p.image || products[key].image;
+    }
+
+    // Update product cards
+    const cards = document.querySelectorAll(".product-card");
+    const cardIndex = keys.indexOf(key);
+    const card = cards[cardIndex];
+
+    if(card){
+      const image = card.querySelector("img");
+      const name = card.querySelector("h3");
+      const price = card.querySelector("strong");
+      const description = card.querySelector("p");
+
+      if(image && p.image) image.src = p.image;
+      if(name && p.name) name.textContent = p.name;
+      if(price && p.price) price.textContent = p.price;
+
+      if(description){
+        description.textContent =
+          "Eau de Parfum · " + (p.size || "30 ml");
+      }
+    }
+
+    // Noir image in About section
+    if(key === "noir" && p.image){
+      const storyImage = document.querySelector(".story-art img");
+      if(storyImage) storyImage.src = p.image;
+    }
+  });
+
+  // Refresh selected product information
+  if(typeof selectProduct === "function"){
+    selectProduct(
+      typeof current !== "undefined" ? current : "daisy"
+    );
+  }
+
 }
 
-function viewProduct(key){
- selectProduct(key);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function addCart(){
- cart++;
- document.getElementById("cartCount").textContent = cart;
- notify(products[current].name + " added to cart · " + cart + " item(s)");
-}
-
-function showCart(){
- notify("Your cart has " + cart + " item(s).");
-}
-
-function notify(message){
- const toast = document.getElementById("toast");
- toast.textContent = message;
- toast.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer = setTimeout(()=>{
-  toast.classList.remove("show");
- },2500);
-}
-
-function goToCollection(){
- document.getElementById("collection").scrollIntoView({behavior:"smooth"});
-}
-
-function focusSearch(){
- goToCollection();
- setTimeout(()=>{
-  document.getElementById("productSearch").focus();
- },500);
-}
-
-function filterProducts(){
- const query = document.getElementById("productSearch").value.trim().toLowerCase();
- const cards = document.querySelectorAll(".product-card");
- let visible = 0;
-
- cards.forEach(card=>{
-  const text = card.dataset.search.toLowerCase();
-  const match = text.includes(query);
-  card.style.display = match ? "" : "none";
-  if(match) visible++;
- });
-
- document.getElementById("emptyMessage").style.display =
-  visible === 0 ? "block" : "none";
-}
-
-function toggleMenu(){
- document.getElementById("mainNav").classList.toggle("open");
-}
-
-document.querySelectorAll("#mainNav a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.getElementById("mainNav").classList.remove("open");
- });
-});
-
-document.getElementById("subscribeForm").addEventListener("submit",function(event){
- event.preventDefault();
- const email = document.getElementById("emailInput").value.trim();
-
- if(!email) return;
-
- notify("Thanks! Subscription demo submitted.");
- this.reset();
-});
-
-selectProduct("daisy");
+loadGenZSettings();
 </script>
-
-</body>
-</html>

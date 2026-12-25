@@ -170,5 +170,155 @@ if(GENZ_ADMIN_MODE){document.documentElement.classList.add('genz-admin-mode');do
 else{loadGenzContent()}
 </script>
 
+<script>
+/* GEN-Z PERFUMES STORE ADD-ON
+   Save as genz-store-addon.js beside index.html.
+   Add <script src="./genz-store-addon.js"><\/script> immediately before </body>.
+   Uses the existing genzDb Supabase client from index.html. */
+(() => {
+  "use strict";
+  const WA = "919520951715";
+  const $ = id => document.getElementById(id);
+  const cart = new Map();
+  let products = [], placing = false;
+  const money = n => "₹" + Number(n || 0).toFixed(2);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const toast = msg => typeof notify === "function" ? notify(msg) : alert(msg);
+
+  function styles() {
+    if ($("gz-addon-css")) return;
+    const s = document.createElement("style"); s.id = "gz-addon-css";
+    s.textContent = `
+      .gz-add{width:100%;margin-top:12px;padding:11px;border:1px solid #f21c32;border-radius:5px;background:linear-gradient(110deg,#f21c32,#a90820);color:white;font-size:11px;font-weight:800;letter-spacing:.12em;cursor:pointer;transition:.2s}
+      .gz-add:hover{transform:translateY(-2px);box-shadow:0 8px 22px #f21c3240}
+      #gz-cart{position:fixed;inset:0;z-index:9999;background:#090205df;backdrop-filter:blur(7px);display:none;justify-content:flex-end}
+      #gz-cart.open{display:flex}.gz-panel{width:min(480px,100%);height:100%;overflow:auto;padding:24px;background:linear-gradient(150deg,#350812,#100407 72%);border-left:1px solid #77202c;color:#fff5f3;animation:gzIn .22s ease}
+      @keyframes gzIn{from{transform:translateX(24px);opacity:.5}to{transform:none;opacity:1}}
+      .gz-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #77202c;padding-bottom:14px;margin-bottom:14px}.gz-head h2{font:28px Georgia,serif;margin:0}
+      .gz-close,.gz-qty button{border:1px solid #80303c;background:#280912;color:white;border-radius:5px;padding:6px 10px;cursor:pointer}
+      .gz-row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff20}.gz-row img{width:64px;height:70px;object-fit:contain;background:#260810;border-radius:6px}.gz-row small{display:block;color:#cdb9bd;margin-top:4px}
+      .gz-qty{display:flex;align-items:center;gap:8px;margin-top:7px}.gz-total{display:flex;justify-content:space-between;padding:18px 0;font-size:17px}
+      .gz-form{display:grid;gap:10px}.gz-form input,.gz-form textarea,.gz-form select{width:100%;padding:12px;border:1px solid #71303a;border-radius:6px;background:#19060b;color:white;font:13px Arial}.gz-form textarea{min-height:65px}
+      .gz-submit{padding:14px;border:0;border-radius:6px;background:linear-gradient(100deg,#f21c32,#a90820);color:white;font-weight:800;cursor:pointer}.gz-note{font-size:12px;line-height:1.6;color:#cdb9bd}
+      .gz-admin-card{padding:14px;margin:12px 0;border:1px solid #61202e;border-radius:8px;background:#1b070d}.gz-admin-card select,.gz-admin-card input{padding:8px;background:#100407;color:white;border:1px solid #71303a;border-radius:5px}
+      @media(prefers-reduced-motion:reduce){.gz-panel{animation:none}.gz-add{transition:none}}
+    `; document.head.appendChild(s);
+  }
+
+  function markup() {
+    if ($("gz-cart")) return;
+    const box = document.createElement("div"); box.id = "gz-cart";
+    box.innerHTML = `<section class="gz-panel" role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div class="gz-head"><h2>Your bag</h2><button class="gz-close" id="gz-close" type="button">×</button></div>
+      <div id="gz-lines"></div><div class="gz-total"><span>Subtotal</span><b id="gz-total">₹0.00</b></div>
+      <p class="gz-note">Payment is confirmed manually. No online payment gateway is connected.</p>
+      <form class="gz-form" id="gz-form">
+        <input name="name" placeholder="Full name" required maxlength="100">
+        <input name="phone" placeholder="10-digit mobile number" inputmode="numeric" pattern="[6-9][0-9]{9}" required>
+        <input name="email" type="email" placeholder="Email (optional)">
+        <textarea name="address" placeholder="Full delivery address" required maxlength="500"></textarea>
+        <input name="city" placeholder="City" required maxlength="100">
+        <input name="postal" placeholder="6-digit PIN code" inputmode="numeric" pattern="[0-9]{6}" required>
+        <textarea name="notes" placeholder="Order note (optional)" maxlength="500"></textarea>
+        <select name="payment"><option value="cod">Cash on delivery</option><option value="upi">UPI — manual confirmation</option><option value="whatsapp">Confirm payment on WhatsApp</option></select>
+        <button class="gz-submit" type="submit">PLACE ORDER</button><div class="gz-note" id="gz-status" role="status"></div>
+      </form></section>`;
+    document.body.appendChild(box);
+    $("gz-close").onclick = close;
+    box.onclick = e => { if (e.target === box) close(); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    $("gz-lines").onclick = quantityClick;
+    $("gz-form").onsubmit = submit;
+  }
+
+  function open() { $("gz-cart").classList.add("open"); drawCart(); }
+  function close() { $("gz-cart").classList.remove("open"); }
+  const rows = () => [...cart].map(([id, qty]) => ({p:products.find(p=>p.id===id),qty})).filter(x=>x.p);
+  function drawCart() {
+    const list = rows();
+    $("gz-lines").innerHTML = list.length ? list.map(({p,qty})=>`
+      <div class="gz-row"><img src="${esc(p.image_url)}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><small>${esc(p.size||"Perfume")} · ${money(p.price)}</small>
+      <div class="gz-qty"><button type="button" data-minus="${p.id}">−</button><span>${qty}</span><button type="button" data-plus="${p.id}">+</button></div></div><b>${money(p.price*qty)}</b></div>`).join("") : `<p class="gz-note">Your bag is empty. Add a fragrance from the collection.</p>`;
+    $("gz-total").textContent = money(list.reduce((n,x)=>n+Number(x.p.price)*x.qty,0));
+  }
+  function quantityClick(e) {
+    const dec=e.target.closest("[data-minus]"), inc=e.target.closest("[data-plus]");
+    if(!dec&&!inc)return;
+    const id=(dec||inc).dataset[dec?"minus":"plus"], qty=cart.get(id)||0;
+    if(dec){if(qty<=1)cart.delete(id);else cart.set(id,qty-1);}
+    else {const p=products.find(x=>x.id===id);if(qty<Number(p.stock_quantity))cart.set(id,qty+1);else toast("Stock limit reached.");}
+    drawCart();
+  }
+  function add(id) {
+    const p=products.find(x=>x.id===id); if(!p)return;
+    const q=(cart.get(id)||0)+1;
+    if(q>Number(p.stock_quantity)){toast(Number(p.stock_quantity)<1?"Out of stock.":"Stock limit reached.");return;}
+    cart.set(id,q);drawCart();toast(p.name+" added to bag.");
+  }
+
+  async function loadProducts() {
+    if(typeof genzDb==="undefined"||!genzDb)return;
+    const {data,error}=await genzDb.from("genz_products").select("id,slug,name,category,price,size,image_url,stock_quantity,is_active,sort_order").eq("is_active",true).order("sort_order");
+    if(error){console.error("Product load:",error.message);return;}
+    products=data||[];
+    const grid=document.querySelector("#collection .grid"); if(!grid||!products.length)return;
+    grid.innerHTML=products.map(p=>`<article class="product-card">
+      <div class="product-art" style="--glow:#7d1027"><img src="${esc(p.image_url)}" alt="${esc(p.name)} perfume bottle"></div>
+      <div class="product-info"><h3>${esc(p.name)}</h3><p>${esc(p.category||"Eau de Parfum")} · ${esc(p.size||"")}</p><strong>${money(p.price)}</strong>
+      <button class="small" type="button" data-view="${esc(p.slug||"")}">VIEW ↗</button>
+      <button class="gz-add" type="button" data-add="${p.id}" ${Number(p.stock_quantity)<1?"disabled":""}>${Number(p.stock_quantity)<1?"OUT OF STOCK":"ADD TO BAG"}</button></div></article>`).join("");
+    grid.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+    grid.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{if(b.dataset.view&&typeof selectProduct==="function")selectProduct(b.dataset.view);window.scrollTo({top:0,behavior:"smooth"});});
+  }
+
+  async function submit(e) {
+    e.preventDefault(); if(placing)return;
+    const items=rows(); if(!items.length){$("gz-status").textContent="Your bag is empty.";return;}
+    const f=e.currentTarget, fd=new FormData(f);
+    const customer={name:fd.get("name").trim(),phone:fd.get("phone").trim(),email:fd.get("email").trim(),address:fd.get("address").trim(),city:fd.get("city").trim(),postal_code:fd.get("postal").trim(),notes:fd.get("notes").trim()};
+    const btn=f.querySelector('[type="submit"]'); placing=true;btn.disabled=true;btn.textContent="PLACING ORDER…";
+    $("gz-status").textContent="Checking stock and placing order…";
+    try {
+      const {data,error}=await genzDb.rpc("genz_place_order",{p_customer:customer,p_items:items.map(x=>({product_id:x.p.id,quantity:x.qty})),p_source:"website",p_payment_method:fd.get("payment")});
+      if(error)throw error;
+      const order=data?.order||data||{}, number=order.order_number||order.id||"received";
+      const msg=`Hello Gen-Z Perfumes! I placed order #${number}. Items: ${items.map(x=>x.p.name+" × "+x.qty).join(", ")}. Name: ${customer.name}. Phone: ${customer.phone}. Please confirm.`;
+      cart.clear();f.reset();drawCart();$("gz-status").textContent=`Order #${number} placed. Use the WhatsApp link below to confirm.`;
+      const link=document.createElement("a");link.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);link.target="_blank";link.rel="noopener";link.textContent="Open WhatsApp to confirm order";link.style.cssText="display:block;color:#ff8794;margin-top:8px;text-decoration:underline";$("gz-status").appendChild(link);
+      await loadProducts();
+    } catch(err) {$("gz-status").textContent="Order failed: "+(err.message||"Please try again.");}
+    finally {placing=false;btn.disabled=false;btn.textContent="PLACE ORDER";}
+  }
+
+  function admin() {
+    const tabs=$("admTabs"); if(!tabs||tabs.querySelector('[data-tab="gz-orders"]'))return;
+    const b=document.createElement("button");b.type="button";b.dataset.tab="gz-orders";b.textContent="Orders & Stock";tabs.appendChild(b);
+    tabs.addEventListener("click",e=>{if(!e.target.closest('[data-tab="gz-orders"]'))return;tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));showAdmin();});
+  }
+  async function showAdmin() {
+    const host=$("admEditor");host.innerHTML='<h2>Orders & Stock</h2><p class="adm-help">Orders and live inventory.</p><div id="gz-orders-list">Loading…</div><h2 style="margin-top:25px">Inventory</h2><div id="gz-stock-list">Loading…</div>';
+    const {data:orders,error}=await genzDb.from("genz_orders").select("id,order_number,customer_name,customer_phone,shipping_address,city,postal_code,payment_method,payment_status,order_status,total,created_at,genz_order_items(product_name,quantity,line_total)").order("created_at",{ascending:false}).limit(100);
+    const oh=$("gz-orders-list");
+    if(error)oh.textContent="Orders error: "+error.message;
+    else if(!orders?.length)oh.textContent="No orders yet.";
+    else oh.innerHTML=orders.map(o=>`<article class="gz-admin-card"><b>Order #${esc(o.order_number)} · ${money(o.total)}</b><p>${esc(o.customer_name)} · ${esc(o.customer_phone)}</p><p class="adm-help">${esc(o.shipping_address)}, ${esc(o.city)} ${esc(o.postal_code)}</p><p class="adm-help">${(o.genz_order_items||[]).map(i=>esc(i.product_name)+" × "+i.quantity+" ("+money(i.line_total)+")").join("<br>")}</p><label class="adm-help">Status <select data-status="${o.id}">${["pending","confirmed","processing","shipped","delivered","cancelled"].map(v=>`<option ${v===o.order_status?"selected":""}>${v}</option>`).join("")}</select></label><p class="adm-help">Payment: ${esc(o.payment_method)} / ${esc(o.payment_status)}</p></article>`).join("");
+    oh.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=async()=>{const {error}=await genzDb.from("genz_orders").update({order_status:sel.value}).eq("id",sel.dataset.status);toast(error?"Status update failed: "+error.message:"Order status updated.");});
+    const {data:stock,error:se}=await genzDb.from("genz_products").select("id,name,sku,price,stock_quantity,low_stock_threshold,is_active").order("sort_order");
+    const sh=$("gz-stock-list");
+    if(se)sh.textContent="Stock error: "+se.message;
+    else sh.innerHTML=(stock||[]).map(p=>`<article class="gz-admin-card"><b>${esc(p.name)}</b><p class="adm-help">SKU ${esc(p.sku||"—")} · ${money(p.price)} · Stock ${p.stock_quantity}</p><input type="number" step="1" value="1" data-change="${p.id}"><button class="adm-btn" type="button" data-save-stock="${p.id}">Apply stock change (+ / −)</button></article>`).join("");
+    sh.querySelectorAll("[data-save-stock]").forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.saveStock,n=Number(sh.querySelector(`[data-change="${id}"]`).value);if(!Number.isInteger(n)||!n){toast("Enter a non-zero whole number.");return;}btn.disabled=true;const {error}=await genzDb.rpc("genz_adjust_stock",{p_product_id:id,p_change:n,p_reason:"manual",p_note:"Admin dashboard adjustment"});btn.disabled=false;if(error)toast("Stock update failed: "+error.message);else{toast("Stock updated.");showAdmin();}});
+  }
+
+  function start() {
+    styles();markup();admin();
+    const cartButton=document.querySelector('button[aria-label="Cart"]');
+    if(cartButton){cartButton.removeAttribute("onclick");cartButton.onclick=open;cartButton.setAttribute("aria-label","Open shopping bag");}
+    loadProducts();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+
 </body>
 </html>
